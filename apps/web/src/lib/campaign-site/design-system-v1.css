@@ -1,50 +1,21 @@
 /*
-	The design system's components (@tejido/ui), dressed in the first Tejido site's look.
+	The design system's components (@tejido/ui) on a campaign's pages, in Tejido's December 2026
+	look: the design system's editorial navy surface (tokens.css, [data-surface='editorial'],
+	set on the pages' root in routes/(campaign-site)/campaigns/+layout.svelte), inside the
+	Campaign Site's navy frame (tejido.css).
 
-	A campaign's pages are built from the design system's components. The Campaign Site's frame
-	is the first site's. This file loads after the design system's stylesheet, on the campaign
-	pages only (see routes/(campaign-site)/campaigns/+layout.svelte), and points the
-	design system's brand tokens at the first site's: its fonts, blues, surfaces and corners.
-
-	The status colours (confirmed, in progress, attention, overdue, flagged) are left as the
-	design system sets them. They carry meaning, and the trust vocabulary depends on them.
+	The status colours come from the design system's editorial surface, where each was checked
+	for contrast on navy. They carry meaning, and the trust vocabulary depends on them.
 */
-:root {
-	/* Type: Rubik for text, Poppins for headings, as on the first site. */
-	--font-sans: Rubik, Roboto, system-ui, sans-serif;
-	--font-serif: Poppins, Rubik, sans-serif;
-
-	/* Surfaces and text. */
-	--bg-page: #f3f7fc;
-	--surface: #ffffff;
-	--surface-2: #f6f9fd;
-	--surface-raised: #ffffff;
-	--text-primary: #0b1322;
-	--text-secondary: #4a5567;
-	--border: #e1e7ef;
-
-	/* The first site's blues for actions, links and focus. */
-	--accent: #0173e6;
-	--accent-hover: #0559b8;
-	--accent-pressed: #04478f;
-	--accent-subtle: #e6f1fd;
-	--link: #0559b8;
-	--focus-ring: #0173e6;
-
-	/* Softer, rounder cards, as on the first site. */
-	--radius-lg: 12px;
-	--radius-xl: 16px;
-	--shadow-1: 0 1px 1px rgba(11, 19, 34, 0.03), 0 10px 30px -8px rgba(11, 40, 90, 0.14);
-}
 
 /*
-	The design system's base rules restyle the whole page. Put back the first site's page: its
-	text, its colours and the light field behind the glass. The frame's own rules do the rest.
+	The design system's base rules restyle the whole page. Keep the frame's: its navy, its text
+	colour and its fonts. The frame's own rules do the rest.
 */
 body {
 	background: var(--bg);
 	color: var(--text);
-	font-family: Rubik, Roboto, system-ui, sans-serif;
+	font-family: var(--sans);
 }
 
 /* Inside a campaign's pages, the components' own sizes and spacing apply. */
@@ -81,4 +52,14 @@ body :where(.ds-v1) section {
 .ds-v1 .tj-page {
 	max-width: none;
 	padding-inline: 0;
+}
+
+/*
+	Labels: EB Garamond italic in sentence case, never small capitals in a monospace font
+	(tejido.org's .lbl). The monospace stays where it means something: ids, fingerprints, hashes.
+*/
+.ds-v1 :is(.text-eyebrow, .tj-entry__kicker, .tj-timeline__date, .tj-fig__k, .tj-outcome__cmp dt) {
+	font: italic 400 16px/22px var(--font-serif);
+	text-transform: none;
+	letter-spacing: 0;
 }

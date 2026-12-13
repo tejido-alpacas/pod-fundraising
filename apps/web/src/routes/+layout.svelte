@@ -1,12 +1,14 @@
 <!--
-	The Campaign Site's frame, in the first Tejido site's design: the glass header with its
-	navigation and language menu, the dark footer, and the tab bar on phones. Every string is
-	shown in the visitor's language (see #lib/campaign-site/i18n).
+	The Campaign Site's frame, in Tejido's December 2026 look (tejido.org's): the navy header
+	with the wordmark, its navigation and language menu, tejido.org's footer, and the tab bar on
+	phones. Every string is shown in the visitor's language (see #lib/campaign-site/i18n).
 -->
 <script lang="ts">
 	import '#lib/campaign-site/tejido.css';
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
+	import { onMount } from 'svelte';
+	import { installHaptics } from '#lib/campaign-site/haptics.ts';
 	import Icon from '#lib/campaign-site/Icon.svelte';
 	import {
 		LANG_NAMES,
@@ -68,6 +70,8 @@
 		return path === href || path.startsWith(`${href}/`);
 	}
 
+	onMount(() => installHaptics());
+
 	let menuOpen = $state(false);
 	let langOpen = $state(false);
 	let langMenu: HTMLElement | undefined = $state();
@@ -95,12 +99,14 @@
 	<link rel="icon" href="/favicon.ico" sizes="any" />
 	<link rel="manifest" href="/site.webmanifest" />
 	<link rel="apple-touch-icon" href="/assets/tejido-app-icon-180.png" />
-	<meta name="theme-color" content="#0B1322" />
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+	<meta name="theme-color" content="#0B1633" />
+	<!-- The fonts are Tejido's own copies (tejido.css), never a font service. -->
 	<link
-		href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Rubik:wght@400;500;600&display=swap"
-		rel="stylesheet"
+		rel="preload"
+		href="/fonts/ebg-400.woff2"
+		as="font"
+		type="font/woff2"
+		crossorigin="anonymous"
 	/>
 </svelte:head>
 
@@ -109,7 +115,15 @@
 <header class="top" class:signed-in={donorEmail !== null} class:start-in-bar={startInBar}>
 	<div class="wrap top-row">
 		<a class="brand" href="/" aria-label="tejido">
-			<img src="/assets/tejido-logo-on-light.svg" alt="tejido" width="150" height="36" />
+			<!-- The wordmark; on a phone, where it does not fit, the avatar. Never both at once. -->
+			<img
+				class="brand-wm"
+				src="/assets/tejido-wordmark-white.svg"
+				alt="tejido"
+				width="83"
+				height="40"
+			/>
+			<img class="brand-av" src="/assets/tejido-avatar.svg" alt="tejido" width="36" height="36" />
 		</a>
 		<nav class="mainnav" aria-label={t(lang, 'x_tabs_label')}>
 			{#each NAV as item (item.href)}
@@ -225,7 +239,8 @@
 <footer class="foot">
 	<div class="wrap fa">
 		<div class="fa-top">
-			<img src="/assets/tejido-logo-on-dark.svg" alt="tejido" width="120" height="29" />
+			<img src="/assets/tejido-wordmark-white.svg" alt="tejido" width="198" height="96" />
+			<p>{t(lang, 'foot_tag')}</p>
 			<p>{t(lang, 'x_foot_line')}</p>
 		</div>
 		<nav class="fa-links" aria-label={t(lang, 'x_foot_more')}>
@@ -249,6 +264,39 @@
 				{/each}
 			</form>
 		</div>
+		<nav class="foot-social" aria-label={t(lang, 'foot_social')}>
+			<a
+				href="https://www.linkedin.com/company/tejido-org"
+				rel="me noopener"
+				aria-label={t(lang, 'foot_linkedin')}
+				><svg viewBox="0 0 24 24" aria-hidden="true"
+					><rect x="3" y="3" width="18" height="18" rx="2" /><path
+						d="M7.5 10v6.5M7.5 7.3v.2M11 16.5V10m0 3.2c0-1.8 1.1-3.2 2.8-3.2s2.7 1.2 2.7 3v3.5"
+					/></svg
+				><span>LinkedIn</span></a
+			>
+			<a
+				href="https://www.instagram.com/tejido_org/"
+				rel="me noopener"
+				aria-label={t(lang, 'foot_instagram')}
+				><svg viewBox="0 0 24 24" aria-hidden="true"
+					><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path
+						d="M17.3 6.7v.1"
+					/></svg
+				><span>@tejido_org</span></a
+			>
+		</nav>
+		<figure class="verse">
+			<span class="vk" aria-hidden="true"></span>
+			<blockquote><p>{t(lang, 'foot_verse')}</p></blockquote>
+			<figcaption>{t(lang, 'foot_verse_source')}</figcaption>
+		</figure>
+		<p class="foot-legal">
+			{t(lang, 'foot_payments')} <a href="https://qatom.ai">Qatom</a>. © 2026 Tejido. {t(
+				lang,
+				'foot_rights'
+			)}
+		</p>
 	</div>
 </footer>
 

@@ -93,6 +93,52 @@ const NEW_STRINGS = {
 		"Il n'y a pas encore de campagne à suivre.",
 		'Ainda não há campanhas para acompanhar.'
 	],
+	// The footer, as on tejido.org.
+	foot_tag: [
+		'La red que nos une. Nuestro tejido social.',
+		'La red que nos une. Our social fabric.',
+		'La red que nos une. Notre tissu social.',
+		'La red que nos une. Nosso tecido social.'
+	],
+	// Ecclesiastes 4:12 in public-domain translations. Portuguese shows the English until a
+	// public-domain Portuguese text is chosen.
+	foot_verse: [
+		'«Cordón de tres dobleces no presto se rompe.»',
+		'“A threefold cord is not quickly broken.”',
+		'« La corde à trois fils ne se rompt pas facilement. »',
+		'“A threefold cord is not quickly broken.”'
+	],
+	foot_verse_source: [
+		'Eclesiastés 4:12 · Reina-Valera 1909',
+		'Ecclesiastes 4:12 · World English Bible',
+		'Ecclésiaste 4:12 · Louis Segond 1910',
+		'Ecclesiastes 4:12 · World English Bible'
+	],
+	foot_social: [
+		'Tejido en redes sociales',
+		'Tejido on social media',
+		'Tejido sur les réseaux sociaux',
+		'Tejido nas redes sociais'
+	],
+	foot_linkedin: [
+		'Tejido en LinkedIn',
+		'Tejido on LinkedIn',
+		'Tejido sur LinkedIn',
+		'Tejido no LinkedIn'
+	],
+	foot_instagram: [
+		'Tejido en Instagram, @tejido_org',
+		'Tejido on Instagram, @tejido_org',
+		'Tejido sur Instagram, @tejido_org',
+		'Tejido no Instagram, @tejido_org'
+	],
+	foot_payments: ['Pagos con', 'Payments powered by', 'Paiements par', 'Pagamentos com'],
+	foot_rights: [
+		'Todos los derechos reservados. Las fotos y los videos pertenecen a sus autores.',
+		'All rights reserved. Photos and video remain the property of their creators.',
+		'Tous droits réservés. Les photos et les vidéos restent la propriété de leurs auteurs.',
+		'Todos os direitos reservados. As fotos e os vídeos pertencem aos seus autores.'
+	],
 	card_for: ['Para: {who}', 'For: {who}', 'Pour : {who}', 'Para: {who}'],
 	card_demo: [
 		'Campaña de demostración',
