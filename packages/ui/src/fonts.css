@@ -1,0 +1,39 @@
+/* Tejido's two typefaces, self-hosted (no font service is called). Both are under the SIL Open
+   Font Licence. EB Garamond: headlines, figures, italic labels. Instrument Sans: everything else.
+   The files are served by each app from its own static/fonts/ folder (SvelteKit does not serve
+   files from a shared package in development), so the paths start at the site's root. */
+@font-face {
+	font-family: 'EB Garamond';
+	src: url('/fonts/ebg-400.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'EB Garamond';
+	src: url('/fonts/ebg-400i.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Instrument Sans';
+	src: url('/fonts/is-400.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Instrument Sans';
+	src: url('/fonts/is-500.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Instrument Sans';
+	src: url('/fonts/is-600.woff2') format('woff2');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}

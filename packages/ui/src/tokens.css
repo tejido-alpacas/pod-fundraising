@@ -1,66 +1,133 @@
-/* Tejido tokens, from docs/design-system/source/svelte/tokens.css (generated from tokens.json).
-   Light only: the owner decided there is no dark theme, so the dark block is not shipped. */
+/* Tejido tokens: the December 2026 look, the one live on tejido.org (made official on
+   12 December 2026). The names are the design system's own, so every component follows.
+
+   Two surfaces, not a dark mode (the device setting is never followed):
+   - :root, light: the App (app.tejido.net) and long forms, easy to read outdoors on a phone.
+   - [data-surface='editorial'], navy: the Campaign Site (tejido.net), on its layout root.
+
+   Fonts: EB Garamond and Instrument Sans, self-hosted (fonts.css). Every text and background
+   pair here was checked for contrast: 4.5:1 for body text, 3:1 for text 24px and up. */
 
 :root,
 [data-theme='light'] {
 	color-scheme: light;
-	--bg-page: #f3f5f7;
-	--bg-sunken: #e9edf1;
+	--bg-page: #f4f6fb;
+	--bg-sunken: #e8edf6;
 	--surface: #ffffff;
-	--surface-2: #f8f9fb;
+	--surface-2: #f8fafd;
 	--surface-raised: #ffffff;
-	--overlay: rgba(15, 22, 28, 0.48);
-	--text-primary: #16212b;
-	--text-secondary: #3b4956;
-	--text-muted: #566573;
-	--text-on-accent: #ffffff;
+	--overlay: rgba(11, 22, 51, 0.55);
+	--text-primary: #0b1633;
+	--text-secondary: #2a3a5c;
+	--text-muted: #5a6a88;
+	--text-on-accent: #0b1633; /* navy on marigold: 5:1 and up. Cream on marigold is under 4:1 */
 	--text-on-secondary: #ffffff;
 	--text-on-critical: #ffffff;
-	--border: #d5dce3;
-	--border-strong: #7c8a97;
-	--accent: #0b6e69;
-	--accent-hover: #095c58;
-	--accent-pressed: #074945;
-	--accent-subtle: #e2f1ef;
-	--link: #0b6e69;
-	--secondary: #3d4fa3;
-	--secondary-subtle: #eceffa;
-	--funding: #16212b;
-	--focus-ring: #3d4fa3;
-	--state-hover: rgba(22, 33, 43, 0.05);
-	--state-pressed: rgba(22, 33, 43, 0.1);
-	--disabled-bg: #e9edf1;
-	--disabled-text: #7c8792;
-	--disabled-border: #cbd3db;
-	--status-neutral-text: #46535f;
-	--status-neutral-icon: #5c6a77;
-	--status-neutral-bg: #eef1f4;
-	--status-neutral-border: #c5ced7;
-	--status-record-text: #34449a;
-	--status-record-icon: #3d4fa3;
-	--status-record-bg: #eceffa;
-	--status-record-border: #b9c1ea;
-	--status-progress-text: #1f5f8b;
-	--status-progress-icon: #2a6f9e;
-	--status-progress-bg: #e6f0f7;
-	--status-progress-border: #a9c8de;
-	--status-confirmed-text: #0a5f5a;
-	--status-confirmed-icon: #0b6e69;
-	--status-confirmed-bg: #e2f1ef;
-	--status-confirmed-border: #9fcfca;
-	--status-confirmed-solid: #0b6e69;
-	--status-attention-text: #7a4f00;
-	--status-attention-icon: #8a5a00;
-	--status-attention-bg: #fcf2dd;
-	--status-attention-border: #dfbd74;
+	--border: #d8deea;
+	--border-strong: #8090ae;
+	--accent: #c47614; /* deep marigold: fills, primary buttons (glass on top), icons (3.5:1 on white) */
+	--accent-hover: #a8650e;
+	--accent-pressed: #8a5208;
+	--accent-subtle: #fcf1de;
+	--link: #16306b;
+	--secondary: #16306b;
+	--secondary-subtle: #e9eef8;
+	--funding: #0b1633;
+	--focus-ring: #16306b;
+	--state-hover: rgba(11, 22, 51, 0.05);
+	--state-pressed: rgba(11, 22, 51, 0.1);
+	--disabled-bg: #e8edf6;
+	--disabled-text: #7a869e;
+	--disabled-border: #c9d1e0;
+	--status-neutral-text: #3f4d68;
+	--status-neutral-icon: #5a6a88;
+	--status-neutral-bg: #eef1f7;
+	--status-neutral-border: #c9d1e0;
+	--status-record-text: #16306b;
+	--status-record-icon: #16306b;
+	--status-record-bg: #e9eef8;
+	--status-record-border: #b5c2de;
+	--status-progress-text: #1f4f9e;
+	--status-progress-icon: #2a5cb0;
+	--status-progress-bg: #e7eefa;
+	--status-progress-border: #a9bfe3;
+	--status-confirmed-text: #8a4f05;
+	--status-confirmed-icon: #b86e12;
+	--status-confirmed-bg: #fcf1de;
+	--status-confirmed-border: #f0c27a;
+	--status-confirmed-solid: #c47614;
+	--status-attention-text: #8a3a14;
+	--status-attention-icon: #a8481c;
+	--status-attention-bg: #fbe9e0;
+	--status-attention-border: #e8a27a;
 	--status-critical-text: #9c2e19;
 	--status-critical-icon: #a8321c;
 	--status-critical-bg: #fbebe7;
 	--status-critical-border: #e3a090;
 	--critical: #a8321c;
 	--critical-hover: #8f2a17;
-	--shadow-1: 0 1px 2px rgba(22, 33, 43, 0.06), 0 2px 8px rgba(22, 33, 43, 0.06);
-	--shadow-2: 0 4px 12px rgba(22, 33, 43, 0.1), 0 16px 32px rgba(22, 33, 43, 0.1);
+	--shadow-1: 0 1px 2px rgba(11, 22, 51, 0.06), 0 2px 8px rgba(11, 22, 51, 0.06);
+	--shadow-2: 0 4px 12px rgba(11, 22, 51, 0.1), 0 16px 32px rgba(11, 22, 51, 0.12);
+}
+
+/* Navy editorial surface: put data-surface="editorial" on the campaign site's layout root. */
+[data-surface='editorial'] {
+	color-scheme: dark;
+	--bg-page: #0b1633;
+	--bg-sunken: #08112a;
+	--surface: #0e1d44;
+	--surface-2: #12244f;
+	--surface-raised: #142a5a;
+	--overlay: rgba(5, 10, 26, 0.7);
+	--text-primary: #eef3ff;
+	--text-secondary: #c9d6f0;
+	--text-muted: #9db0d6;
+	--text-on-accent: #fff8ec;
+	--border: rgba(238, 243, 255, 0.14);
+	--border-strong: rgba(238, 243, 255, 0.32);
+	--accent: #e39a2a;
+	--accent-hover: #eaa94a;
+	--accent-pressed: #c47614;
+	--accent-subtle: rgba(227, 154, 42, 0.12);
+	--link: #eef3ff; /* underline with a marigold hairline */
+	--secondary: #9db0d6;
+	--secondary-subtle: rgba(157, 176, 214, 0.12);
+	--funding: #eef3ff;
+	--focus-ring: #e39a2a;
+	--state-hover: rgba(238, 243, 255, 0.06);
+	--state-pressed: rgba(238, 243, 255, 0.12);
+	--disabled-bg: rgba(238, 243, 255, 0.06);
+	--disabled-text: #7d8db0;
+	--disabled-border: rgba(238, 243, 255, 0.14);
+	--status-neutral-text: #c9d6f0;
+	--status-neutral-icon: #9db0d6;
+	--status-neutral-bg: rgba(238, 243, 255, 0.06);
+	--status-neutral-border: rgba(238, 243, 255, 0.25);
+	--status-record-text: #c9d6f0;
+	--status-record-icon: #c9d6f0;
+	--status-record-bg: rgba(157, 176, 214, 0.1);
+	--status-record-border: rgba(201, 214, 240, 0.45);
+	--status-progress-text: #b9ccf2;
+	--status-progress-icon: #9db0d6;
+	--status-progress-bg: rgba(157, 176, 214, 0.1);
+	--status-progress-border: rgba(185, 204, 242, 0.45);
+	--status-confirmed-text: #e39a2a;
+	--status-confirmed-icon: #e39a2a;
+	--status-confirmed-bg: rgba(227, 154, 42, 0.1);
+	--status-confirmed-border: #e39a2a;
+	--status-confirmed-solid: #e39a2a;
+	--status-attention-text: #e8916a;
+	--status-attention-icon: #e8916a;
+	--status-attention-bg: rgba(232, 145, 106, 0.1);
+	--status-attention-border: #e8916a;
+	--status-critical-text: #f08a7a;
+	--status-critical-icon: #f08a7a;
+	--status-critical-bg: rgba(240, 138, 122, 0.1);
+	--status-critical-border: #f08a7a;
+	--critical: #f08a7a;
+	--critical-hover: #f4a294;
+	--shadow-1: 0 1px 2px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.2);
+	--shadow-2: 0 8px 24px rgba(0, 0, 0, 0.3), 0 24px 60px rgba(0, 0, 0, 0.3);
 }
 
 :root {
@@ -77,10 +144,10 @@
 	--space-16: 64px;
 	--radius-xs: 2px;
 	--radius-sm: 4px;
-	--radius-md: 6px;
-	--radius-lg: 8px;
-	--radius-xl: 12px;
-	--radius-full: 999px;
+	--radius-md: 5px; /* buttons, inputs */
+	--radius-lg: 6px; /* panels and cards */
+	--radius-xl: 6px; /* nothing rounder than a panel */
+	--radius-full: 999px; /* dots only */
 	--border-hair: 1px;
 	--border-control: 1px;
 	--border-thread: 2px;
@@ -95,38 +162,38 @@
 	--size-avatar: 32px;
 	--layout-reading: 40rem;
 	--layout-chat: 44rem;
-	--layout-page: 72rem;
+	--layout-page: 84rem;
 	--layout-gutter: 16px;
 	--breakpoint-sm: 360px;
 	--breakpoint-md: 600px;
 	--breakpoint-lg: 900px;
 	--breakpoint-xl: 1280px;
-	--font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-	--font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+	--font-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+	--font-serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
 	--font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 }
 
 .text-display {
 	font-family: var(--font-serif);
-	font-size: 40px;
-	line-height: 46px;
-	font-weight: 500;
+	font-size: 44px;
+	line-height: 48px;
+	font-weight: 400;
 	letter-spacing: -0.01em;
 }
 
 .text-title-1 {
 	font-family: var(--font-serif);
-	font-size: 30px;
-	line-height: 36px;
-	font-weight: 500;
+	font-size: 32px;
+	line-height: 38px;
+	font-weight: 400;
 	letter-spacing: -0.005em;
 }
 
 .text-figure {
-	font-family: var(--font-sans);
-	font-size: 28px;
-	line-height: 32px;
-	font-weight: 500;
+	font-family: var(--font-serif);
+	font-size: 40px;
+	line-height: 44px;
+	font-weight: 400;
 }
 
 .text-title-2 {
@@ -186,11 +253,13 @@
 }
 
 .text-eyebrow {
-	font-family: var(--font-mono);
-	font-size: 12px;
-	line-height: 16px;
-	font-weight: 500;
-	letter-spacing: 0.06em;
+	/* Italic serif, sentence case: never small uppercase. */
+	font-family: var(--font-serif);
+	font-style: italic;
+	font-size: 18px;
+	line-height: 24px;
+	font-weight: 400;
+	letter-spacing: 0;
 }
 
 .text-mono {
