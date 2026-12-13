@@ -73,6 +73,11 @@
 		<span><strong>Filing deposit.</strong> {review.deposit}</span>
 	</p>
 
+	<p class="tj-review__record">
+		<Icon name="receipt-check" size={18} />
+		<span>Once filed, it is recorded on Qatom, with a public proof page.</span>
+	</p>
+
 	{#if current}
 		<div class="tj-btn-row">
 			<Button variant="primary" size="field" block {disabled} onclick={onfile}>
@@ -86,6 +91,19 @@
 </div>
 
 <style>
+	.tj-review__record {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--space-2);
+		margin: 0;
+		font-size: 13px;
+		line-height: 18px;
+		color: var(--text-muted);
+	}
+	.tj-review__record > :global(.tj-icon) {
+		margin-top: 1px;
+		color: var(--icon);
+	}
 	.value {
 		white-space: pre-line;
 		overflow-wrap: anywhere;
