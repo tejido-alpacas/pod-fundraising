@@ -10,7 +10,6 @@
   </FieldPage>
 -->
 <script lang="ts">
-	import { page } from '$app/state';
 	import { FieldHeader } from '@tejido/ui';
 	import type { Snippet } from 'svelte';
 	import { BRAND_NAME, LOGO, MARK } from './brand.ts';
@@ -57,15 +56,9 @@
 </script>
 
 <div class="tj-fieldapp app-frame">
-	<FieldHeader {title} {subtitle} {back} {logo} {links} current={tabs?.current}>
-		{#snippet end()}
-			{#if page.data.nav}
-				<form method="POST" action="/auth/sign-out">
-					<button type="submit" class="tj-btn tj-btn--quiet tj-btn--field">Sign out</button>
-				</form>
-			{/if}
-		{/snippet}
-	</FieldHeader>
+	<!-- The header holds the avatar, the project's name and the role line only. Sign out is at the
+	     end of the home page, with the account it signs out of. -->
+	<FieldHeader {title} {subtitle} {back} {logo} {links} current={tabs?.current} />
 	<div class="tj-fieldpage app-page">
 		{@render children()}
 		{#if actions || tabs}

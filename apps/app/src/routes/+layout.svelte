@@ -76,9 +76,7 @@
 	</FieldHeader>
 
 	{#if data.nav && 'demo' in data.nav && data.nav.demo}
-		<p class="app-demo" role="note">
-			<strong>Demo campaign.</strong> An example, to show how Tejido works. It is not a real project.
-		</p>
+		<p class="app-demo" role="note">Demo campaign · not a real project</p>
 	{/if}
 
 	<!-- The one <main>. A page built on the design system starts with <div class="tj-fieldpage">. -->
@@ -88,13 +86,14 @@
 </div>
 
 <style>
+	/* One line: "Demo campaign · not a real project". */
 	.app-demo {
 		margin: 0;
-		padding: 0.5rem 1rem;
-		background: #10234f;
-		color: #ffffff;
-		font-size: 14px;
-		line-height: 20px;
+		padding: 6px 16px;
+		background: rgba(11, 22, 51, 0.9);
+		color: rgba(238, 243, 255, 0.8);
+		font-size: 12px;
+		line-height: 16px;
 		text-align: center;
 	}
 	/* Temporary, for pages not yet rebuilt. Things a thumb has to hit are at least 44px tall. */
