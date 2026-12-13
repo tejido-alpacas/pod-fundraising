@@ -180,21 +180,17 @@
 								{#if milestone.step === 'confirm'}
 									Reported as done. It is waiting for you to confirm it.
 								{:else if milestone.overdueDays > 0}
-									Was due {shortDay(milestone.dueDate)}. Report on it now.
+									<span class="app-overdue"
+										>Was due {shortDay(milestone.dueDate)}<span class="app-dot" aria-hidden="true"
+											>·</span
+										><span class="tj-vh">, </span>{milestone.overdueDays === 1
+											? '1 day overdue'
+											: `${milestone.overdueDays} days overdue`}</span
+									>
 								{:else}
 									Due {shortDay(milestone.dueDate)}. Report it when it is done.
 								{/if}
 							</span>
-							{#if milestone.overdueDays > 0}
-								<div class="tj-badges app-rowbadges">
-									<StatusBadge
-										state="overdue"
-										label={milestone.overdueDays === 1
-											? 'Overdue · 1 day'
-											: `Overdue · ${milestone.overdueDays} days`}
-									/>
-								</div>
-							{/if}
 						</div>
 					</div>
 				{:else}
@@ -255,9 +251,9 @@
 
 		{#if milestones.length > 0}
 			<section class="tj-section" aria-labelledby="milestones">
-				<div class="tj-section__head">
+				<div class="app-sectionhead">
 					<h2 class="tj-section__title" id="milestones">Your milestones</h2>
-					<p class="tj-section__sub">
+					<p class="app-sectionhead__sub">
 						{confirmer ? 'The ones you confirm' : 'The ones you report on'}
 					</p>
 				</div>
@@ -291,9 +287,10 @@
 								</p>
 							</div>
 							<div class="tj-msrow__status">
-								<StatusBadge state={milestone.status} />
 								{#if milestone.overdueDays > 0}
 									<StatusBadge state="overdue" label="Overdue · {milestone.overdueDays}d" />
+								{:else}
+									<StatusBadge state={milestone.status} />
 								{/if}
 							</div>
 						</div>
@@ -302,7 +299,14 @@
 			</section>
 		{/if}
 
-		<p class="tj-help app-wrap">Signed in with the Qatom account {data.email}.</p>
+		<!-- The account: who is signed in, and signing out. Kept out of the header, where the
+		     least used action should not be the most prominent one. -->
+		<div class="app-account">
+			<p class="tj-help app-wrap">Signed in with the Qatom account {data.email}.</p>
+			<form method="POST" action="/auth/sign-out">
+				<button type="submit" class="tj-btn tj-btn--secondary app-signout">Sign out</button>
+			</form>
+		</div>
 	</FieldPage>
 {/if}
 
@@ -377,8 +381,39 @@
 	.app-wrap {
 		overflow-wrap: anywhere;
 	}
-	.app-rowbadges {
-		margin-top: var(--space-2);
+	/* "Was due 27 Nov · 16 days overdue": said once, in the overdue colour. */
+	.app-overdue {
+		color: var(--status-overdue-word, var(--status-attention-text));
+	}
+	/* The section's heading, and a short line under it. */
+	.app-sectionhead {
+		display: grid;
+		gap: 2px;
+		margin-bottom: var(--space-3);
+	}
+	.app-sectionhead > :global(h2),
+	.app-sectionhead__sub {
+		margin: 0;
+	}
+	.app-sectionhead__sub {
+		font-size: 13px;
+		line-height: 18px;
+		color: var(--text-muted);
+	}
+	/* Who is signed in, and Sign out: at the end of the page, not in the header. */
+	.app-account {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+	}
+	.app-account > p {
+		margin: 0;
+		flex: 1 1 16rem;
+	}
+	.app-signout {
+		min-height: 44px;
 	}
 	.app-tasks {
 		display: grid;
@@ -419,18 +454,17 @@
 		line-height: 20px;
 		color: var(--text-secondary);
 	}
+	/* The main action: the pastel gold primary (field-app.css), 11px corners, a quiet subtitle. */
 	.app-task--primary {
-		background: var(--accent);
-		border-color: var(--accent);
-		color: var(--text-on-accent);
+		border-color: transparent;
+		border-radius: 11px;
+		color: #0b1633;
 	}
-	.app-task--primary:hover {
-		background: var(--accent-hover);
-		background-image: none;
+	.app-task--primary > :global(.tj-icon) {
+		color: #0b1633 !important;
 	}
-	.app-task--primary > :global(.tj-icon),
 	.app-task--primary .app-task__text span {
-		color: var(--text-on-accent) !important;
+		color: #33456b !important;
 	}
 	.app-task.is-attention {
 		background: var(--status-attention-bg);

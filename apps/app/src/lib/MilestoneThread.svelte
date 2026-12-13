@@ -1,8 +1,9 @@
 <!--
 	The milestone thread on the home page: every milestone of the campaign as a knot on one
-	thread, in order. Confirmed knots are white and the thread is drawn white up to the last of
-	them; a knot waiting for confirmation is pale sky; this person's next milestone pulses,
-	peach when it is overdue. The count is also written out, and the whole thread has a label
+	thread, in order, as tejido.org's woven thread in miniature. Confirmed knots are filled
+	marigold and the thread is drawn marigold up to the last of them; a knot waiting for
+	confirmation is a pale ring; this person's next milestone is a larger ring that pulses slowly,
+	peach when it is overdue; the rest are small light rings. The count is also written out, and the whole thread has a label
 	that says the same in words. Track B owns this file.
 -->
 <script lang="ts">
@@ -77,7 +78,7 @@
 					style:animation-delay="{0.5 + index * 0.25}s"
 					cx={xs[index]}
 					cy={MID}
-					r={knot.status === 'confirmed' || knot.status === 'claimed' || knot.next ? 6 : 5}
+					r={knot.next ? 7 : knot.status === 'confirmed' || knot.status === 'claimed' ? 6 : 5}
 				/>
 			{/each}
 		</svg>
@@ -95,7 +96,7 @@
 		margin: 0;
 		font-size: 13px;
 		line-height: 18px;
-		color: var(--text-secondary);
+		color: var(--status-progress-ring, var(--text-secondary));
 	}
 	.app-thread__label {
 		color: var(--label);
@@ -112,7 +113,7 @@
 	}
 	.app-thread__base {
 		stroke: var(--thread-line);
-		stroke-width: 1.5;
+		stroke-width: 2;
 	}
 	.app-thread__done {
 		stroke: var(--thread-done);
@@ -128,6 +129,7 @@
 	}
 	.is-claimed {
 		fill: var(--thread-claimed);
+		stroke: var(--status-progress-ring, var(--thread-knot-line));
 	}
 	.is-open {
 		fill: var(--thread-knot);
@@ -135,11 +137,11 @@
 	}
 	.is-next {
 		fill: var(--thread-next);
-		stroke: var(--label);
+		stroke: var(--status-progress-ring, var(--label));
 		stroke-width: 2;
 	}
 	.is-next.is-overdue {
-		stroke: var(--status-attention-icon);
+		stroke: var(--status-overdue-dot, var(--status-attention-icon));
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.app-thread__base,
@@ -151,7 +153,7 @@
 			animation: app-knot 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
 		}
 		.is-next {
-			animation: app-beat 1.8s ease-in-out infinite !important;
+			animation: app-beat 2.4s ease-in-out infinite !important;
 		}
 	}
 	@keyframes app-draw {
