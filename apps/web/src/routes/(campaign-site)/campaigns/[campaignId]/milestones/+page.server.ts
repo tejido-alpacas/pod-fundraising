@@ -118,7 +118,12 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 	return {
 		/** The server's date, so the page writes dates the same on the server and in the browser. */
 		today,
-		campaign: { id: campaign.id, title: campaign.title, status: campaign.status },
+		campaign: {
+			id: campaign.id,
+			title: campaign.title,
+			status: campaign.status,
+			demo: campaign.demo
+		},
 		milestones: rows
 	};
 };

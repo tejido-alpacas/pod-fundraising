@@ -136,6 +136,7 @@ describe('the Give page', () => {
 			title: fixtures.campaign.title,
 			beneficiary: fixtures.campaign.beneficiary,
 			creatorName: fixtures.campaign.creatorName,
+			demo: true,
 			path: `/campaigns/${CAMPAIGN}`
 		});
 		expect(JSON.stringify(data)).not.toContain('@');

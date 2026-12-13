@@ -66,6 +66,12 @@
 		{/snippet}
 	</FieldHeader>
 
+	{#if data.nav && 'demo' in data.nav && data.nav.demo}
+		<p class="app-demo" role="note">
+			<strong>Demo campaign.</strong> An example, to show how Tejido works. It is not a real project.
+		</p>
+	{/if}
+
 	<!-- The one <main>. A page built on the design system starts with <div class="tj-fieldpage">. -->
 	<main>
 		{@render children()}
@@ -73,6 +79,15 @@
 </div>
 
 <style>
+	.app-demo {
+		margin: 0;
+		padding: 0.5rem 1rem;
+		background: #10234f;
+		color: #ffffff;
+		font-size: 14px;
+		line-height: 20px;
+		text-align: center;
+	}
 	/* Temporary, for pages not yet rebuilt. Things a thumb has to hit are at least 44px tall. */
 	:global(button, a.button) {
 		min-height: 2.75rem;

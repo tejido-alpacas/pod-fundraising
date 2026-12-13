@@ -47,6 +47,8 @@ export const fixtureCampaign: Campaign = {
 	// is no ledger to read and the campaign's funding reads "not known".
 	fundingGoal: 12_000 * AMOUNT_UNITS_PER_USD_TDN,
 	donationCommodityId: null,
+	// An example, so it says so wherever it is shown.
+	demo: true,
 	createdAt: '2026-10-05T14:00:00.000Z'
 };
 

@@ -64,6 +64,7 @@ export interface CheckedDraft {
 		beneficiary: string;
 		creatorName: string;
 		creatorEmail: string;
+		demo: boolean;
 	};
 	fundingGoal: Amount | null;
 	milestones: CheckedMilestone[];
@@ -211,6 +212,13 @@ export function checkDraft(draft: BuilderDraft): Checked {
 		field(campaign.creatorEmail, draft.project.creatorEmail, {
 			empty: 'Enter an email address, such as name@example.org.'
 		})
+	);
+	// Never assumed either way: a real campaign must not be labelled a demo, nor the reverse.
+	const demo = put<boolean>(
+		'project.demo',
+		draft.project.demo === null
+			? { ok: false, message: 'Say whether this is a demo campaign or a real one.' }
+			: { ok: true, value: draft.project.demo }
 	);
 
 	// --- Funding ---
@@ -377,13 +385,14 @@ export function checkDraft(draft: BuilderDraft): Checked {
 		beneficiary !== undefined &&
 		creatorName !== undefined &&
 		creatorEmail !== undefined &&
+		demo !== undefined &&
 		fundingGoal !== undefined &&
 		cadence !== undefined &&
 		milestones.every(
 			(item) => checkedByKey.has(item.ownerKey) && checkedByKey.has(item.confirmerKey)
 		)
 			? {
-					project: { title, summary, beneficiary, creatorName, creatorEmail },
+					project: { title, summary, beneficiary, creatorName, creatorEmail, demo },
 					fundingGoal,
 					milestones,
 					people,

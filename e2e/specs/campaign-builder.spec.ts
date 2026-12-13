@@ -41,6 +41,7 @@ test('the builder checks the first step and moves to the second, creating nothin
 	await page.getByLabel('Who it is for').fill('Nobody: this is a test');
 	await page.getByLabel('Your name, or your group’s').fill('Tejido automated test');
 	await page.getByLabel('Your email').fill('automated-test@example.org');
+	await page.getByLabel('Yes, it is a demo').check();
 	await onward.click();
 	await expect(heading).toHaveText('How much does the project need?');
 	await expect(page).toHaveURL(`${cfg.siteUrl}/campaigns/new?step=funding`);
@@ -76,7 +77,8 @@ function completeCampaign(): Record<string, unknown> {
 			summary: 'An automated check of the campaign API. Nothing is created.',
 			beneficiary: 'Nobody: this is a test',
 			creatorName: 'Tejido automated test',
-			creatorEmail: 'automated-test@example.org'
+			creatorEmail: 'automated-test@example.org',
+			demo: true
 		},
 		funding: { goal: '8,500.50' },
 		milestones: [

@@ -13,6 +13,8 @@
 		beneficiary: string;
 		creatorName: string;
 		status: CampaignStatus;
+		/** A demo or example campaign: the card says so. */
+		demo: boolean;
 		milestones: { total: number; confirmed: number };
 		path: string;
 	}
@@ -25,6 +27,9 @@
 		<span class="tchip t-funds"
 			><Icon name="funds" size={14} />{t(lang, statusKey(campaign.status))}</span
 		>
+		{#if campaign.demo}
+			<span class="tchip t-demo"><Icon name="info" size={14} />{t(lang, 'card_demo')}</span>
+		{/if}
 	</div>
 	<h3><a class="x-stretch" href={campaign.path}>{campaign.title}</a></h3>
 	{#if campaign.beneficiary}

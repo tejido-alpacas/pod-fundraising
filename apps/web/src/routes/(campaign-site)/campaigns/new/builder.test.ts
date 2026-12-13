@@ -35,7 +35,8 @@ function validDraft(): BuilderDraft {
 			summary: 'The storm lifted half the roof off Palm Point clinic.',
 			beneficiary: 'The families of Palm Point',
 			creatorName: 'Palm Point Health Committee',
-			creatorEmail: ' Committee@PalmPoint.example '
+			creatorEmail: ' Committee@PalmPoint.example ',
+			demo: false
 		},
 		funding: { goal: '8,500.50' },
 		milestones: [
@@ -150,9 +151,23 @@ describe('checking one step', () => {
 		expect(Object.keys(errors).sort()).toEqual([
 			'project.creatorEmail',
 			'project.creatorName',
+			'project.demo',
 			'project.title'
 		]);
 		expect(errors['project.title']).toBe('Give the project a name.');
+	});
+
+	it('project: needs a yes or no to "demo", never assumed, and takes only true or false', async () => {
+		for (const unanswered of [undefined, null, 'yes', 1]) {
+			const draft = { ...validDraft(), project: { ...validDraft().project, demo: unanswered } };
+			expect(errorsOf(await post('check', draft, 'project'))).toEqual({
+				'project.demo': 'Say whether this is a demo campaign or a real one.'
+			});
+		}
+		for (const demo of [true, false]) {
+			const draft = { ...validDraft(), project: { ...validDraft().project, demo } };
+			expect((await post('check', draft, 'project')).status).toBeUndefined();
+		}
 	});
 
 	it('project: holds every field to the contract’s length, and the email to an address', async () => {
@@ -361,6 +376,7 @@ describe('creating the campaign', () => {
 			milestoneHitCommodityId: null,
 			fundingGoal: 8_500_500,
 			donationCommodityId: null,
+			demo: false,
 			createdAt: NOW
 		});
 		// The id is the draft's only address, so it ends in 80 random bits.
@@ -439,6 +455,12 @@ describe('creating the campaign', () => {
 		const sent = JSON.stringify(answer);
 		expect(sent).not.toContain('@');
 		expect(sent).not.toMatch(/rc_/);
+	});
+
+	it('records a demo campaign as a demo', async () => {
+		await post('create', { ...validDraft(), project: { ...validDraft().project, demo: true } });
+		const stored = await test.db.select().from(campaigns);
+		expect(stored.map((row) => campaignSchema.parse(row).demo)).toEqual([true]);
 	});
 
 	it('creates nothing while anything is wrong, and says what, across every step', async () => {

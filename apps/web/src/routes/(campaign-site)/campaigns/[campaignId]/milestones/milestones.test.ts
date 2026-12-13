@@ -86,7 +86,8 @@ describe('the milestone status page', () => {
 		expect(data.campaign).toEqual({
 			id: CAMPAIGN,
 			title: 'Rebuild the library wing',
-			status: 'reporting'
+			status: 'reporting',
+			demo: true
 		});
 		expect(rows.map((row) => [row.id, row.state])).toEqual([
 			['m1-foundation', 'confirmed_independent'],

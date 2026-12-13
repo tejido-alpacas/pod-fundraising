@@ -68,6 +68,7 @@ export function e2eFixture(input: E2eFixtureInput, now: Date = new Date()): E2eF
 		milestoneHitCommodityId,
 		fundingGoal: null,
 		donationCommodityId: null,
+		demo: true,
 		createdAt
 	} satisfies Campaign);
 

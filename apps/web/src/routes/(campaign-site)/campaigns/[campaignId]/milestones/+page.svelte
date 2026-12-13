@@ -1,4 +1,5 @@
 <script lang="ts">
+	import DemoNotice from '#lib/campaign-site/DemoNotice.svelte';
 	import { Banner, EmptyState, Icon, MilestoneRow, STATES } from '@tejido/ui';
 	import CampaignNav from '#lib/campaign-site/CampaignNav.svelte';
 	import { count, day, list, milestoneStatus } from '#lib/campaign-site/display.ts';
@@ -39,6 +40,10 @@
 <svelte:head><title>Milestones · {data.campaign.title} · Tejido</title></svelte:head>
 
 <div class="tj-page" style:gap="var(--space-6)">
+	{#if data.campaign.demo}
+		<DemoNotice />
+	{/if}
+
 	<CampaignNav campaignId={data.campaign.id} title={data.campaign.title} current="milestones" />
 
 	<div class="tj-pagehead">

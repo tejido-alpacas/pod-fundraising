@@ -45,6 +45,8 @@ export async function listDonorCampaigns(db: Executor) {
 				beneficiary: campaign.beneficiary,
 				creatorName: campaign.creatorName,
 				status: campaign.status,
+				/** A demo or example campaign: its card says so. */
+				demo: campaign.demo,
 				milestones: {
 					total: milestones.length,
 					confirmed: milestones.filter(

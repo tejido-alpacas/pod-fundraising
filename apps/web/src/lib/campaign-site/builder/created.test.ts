@@ -26,7 +26,8 @@ function draft(): BuilderDraft {
 			summary: '',
 			beneficiary: '',
 			creatorName: ' Palm Point Health Committee ',
-			creatorEmail: ' Committee@PalmPoint.example '
+			creatorEmail: ' Committee@PalmPoint.example ',
+			demo: false
 		},
 		funding: { goal: '' },
 		milestones: [

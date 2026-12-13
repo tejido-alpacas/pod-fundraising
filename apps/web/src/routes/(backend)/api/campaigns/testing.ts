@@ -13,7 +13,8 @@ export function validBody() {
 			summary: 'The storm lifted half the roof off Palm Point clinic.',
 			beneficiary: 'The families of Palm Point',
 			creatorName: 'Palm Point Health Committee',
-			creatorEmail: 'committee@palmpoint.example'
+			creatorEmail: 'committee@palmpoint.example',
+			demo: false
 		},
 		funding: { goal: '8,500.50' },
 		milestones: [

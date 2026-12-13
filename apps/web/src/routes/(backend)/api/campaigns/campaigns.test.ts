@@ -165,6 +165,7 @@ describe('POST /api/campaigns', () => {
 			'people.third_party',
 			'project.creatorEmail',
 			'project.creatorName',
+			'project.demo',
 			'project.title',
 			'schedule.cadence'
 		]);
