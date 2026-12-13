@@ -22,7 +22,7 @@ const SIGNED_OUT = { storageState: { cookies: [], origins: [] } };
 
 test('home shows the project and what can be done', async ({ page, cfg, waypoint }) => {
 	await page.goto(`${cfg.appUrl}/`);
-	await expect(page.getByText('Your project', { exact: true })).toBeVisible();
+	await expect(page.getByText(/^(Hello|Good (morning|afternoon|evening)), /)).toBeVisible();
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 	await expect(page.getByRole('heading', { name: 'Due next' })).toBeVisible();
 	await expect(page.getByRole('link', { name: /File a report/ }).first()).toBeVisible();
@@ -233,7 +233,7 @@ test.describe('as the confirmer', () => {
 
 	test('home shows the milestones they confirm', async ({ page, cfg, waypoint }) => {
 		await page.goto(`${cfg.appUrl}/`);
-		await expect(page.getByText('Your project', { exact: true })).toBeVisible();
+		await expect(page.getByText(/^(Hello|Good (morning|afternoon|evening)), /)).toBeVisible();
 		await expect(page.getByRole('link', { name: /Confirm a milestone/ }).first()).toBeVisible();
 		await expect(page.getByRole('heading', { name: 'Your milestones' })).toBeVisible();
 		await expect(page.getByText('The ones you confirm')).toBeVisible();

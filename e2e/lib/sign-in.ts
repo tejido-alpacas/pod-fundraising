@@ -100,8 +100,8 @@ export async function signInFromInvite(
 		waypoint
 	);
 
-	// 5. Back on the App, signed in as this party.
-	await expect(page.getByText('Your project', { exact: true })).toBeVisible();
+	// 5. Back on the App, signed in as this party: its home greets them by name.
+	await expect(page.getByText(/^(Hello|Good (morning|afternoon|evening)), /)).toBeVisible();
 	await expect(page.getByText(`Signed in with the Qatom account ${person.email}.`)).toBeVisible();
 	await waypoint(page, 'signed-in');
 }
