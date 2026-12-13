@@ -2284,61 +2284,111 @@ dialog::backdrop {
 		filter 0.14s,
 		background-color 0.14s;
 }
+/*
+	Buttons: one calm system, as live on tejido.org on 13 December 2026 (handoff v7,
+	components/buttons/buttons.css). No glow, no text shadow, no blur on buttons.
+*/
 .btn-sm {
-	border-radius: 5px;
 	font-size: 15px;
 }
+/* Primary, the one main action: soft pastel gold, navy lettering (about 11:1), 11px corners. */
 .btn-orange {
-	background:
-		linear-gradient(rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 50%),
-		linear-gradient(#f0aa45, #d68a24);
-	color: #10234f;
-	text-shadow: 0 1px 0 rgba(255, 240, 210, 0.5);
+	background: linear-gradient(180deg, #f3ddb3 0%, #e7c48c 100%);
+	color: #0b1633;
+	text-shadow: none;
 	border: 0;
+	border-radius: 11px;
+	font-weight: 600;
 	box-shadow:
-		inset 0 1px 0 rgba(255, 255, 255, 0.42),
-		inset 0 -1px 0 rgba(120, 66, 0, 0.25),
-		0 10px 24px rgba(11, 22, 51, 0.22);
+		inset 0 0 0 1px rgba(11, 22, 51, 0.08),
+		inset 0 1px 0 rgba(255, 255, 255, 0.45),
+		0 1px 2px rgba(5, 10, 26, 0.25);
+	transition:
+		transform 0.25s cubic-bezier(0.2, 0.7, 0.1, 1),
+		background 0.25s,
+		box-shadow 0.25s;
 }
-/* The first site's strong blue becomes the secondary on navy: clear glass. */
+.btn-orange .i {
+	color: #0b1633;
+}
+/* Secondary on dark: quiet glass with a hairline edge. */
 .btn-blue,
 .btn-ghost,
 .btn-ghost-w {
-	background: rgba(22, 48, 107, 0.38);
-	-webkit-backdrop-filter: blur(18px) saturate(1.3);
-	backdrop-filter: blur(18px) saturate(1.3);
-	border: 1px solid rgba(238, 243, 255, 0.18);
-	color: var(--text);
-	box-shadow: none;
-	border-radius: 5px;
+	background: rgba(238, 243, 255, 0.07);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	border: 0;
+	color: #eef3ff;
+	box-shadow: inset 0 0 0 1px rgba(238, 243, 255, 0.14);
+	border-radius: 11px;
+	font-weight: 600;
+	transition:
+		transform 0.25s cubic-bezier(0.2, 0.7, 0.1, 1),
+		background 0.25s;
 }
 @media (hover: hover) {
 	.btn-orange:hover {
-		filter: brightness(1.06) saturate(1.05);
+		background: linear-gradient(180deg, #f7e5c1 0%, #ebcb97 100%);
+		transform: translateY(-1px);
 		box-shadow:
+			inset 0 0 0 1px rgba(11, 22, 51, 0.08),
 			inset 0 1px 0 rgba(255, 255, 255, 0.5),
-			inset 0 -1px 0 rgba(120, 66, 0, 0.25),
-			0 14px 30px rgba(11, 22, 51, 0.28);
+			0 6px 14px -8px rgba(5, 10, 26, 0.5);
 	}
 	.btn-blue:hover,
 	.btn-ghost:hover,
 	.btn-ghost-w:hover {
-		background: rgba(46, 79, 160, 0.42);
+		background: rgba(238, 243, 255, 0.11);
+		transform: translateY(-1px);
 	}
 }
-.btn:active {
-	transform: translateY(1px) scale(0.985);
-}
-.btn-orange:active {
-	filter: brightness(0.94);
-	box-shadow:
-		inset 0 2px 5px rgba(110, 60, 0, 0.38),
-		0 3px 8px rgba(11, 22, 51, 0.18);
-}
+.btn:active,
+.btn-orange:active,
 .btn-blue:active,
 .btn-ghost:active,
 .btn-ghost-w:active {
-	background: rgba(22, 48, 107, 0.6);
+	transform: scale(0.98);
+	transition-duration: 0.1s;
+}
+
+/* In the header: "Give now" is tejido.org's header button, a quiet gold outline, never a filled
+   block; sign in, sign out and "Start a campaign" are its small hairline buttons. */
+.top .btn {
+	min-height: 38px;
+	height: 38px;
+	padding: 0 14px;
+	border-radius: 9px;
+	font: 500 14px/1 var(--sans);
+	letter-spacing: 0.01em;
+}
+.top .btn-orange {
+	height: 36px;
+	min-height: 36px;
+	padding: 0 16px;
+	color: #f6e6c8;
+	background: rgba(227, 154, 42, 0.08);
+	box-shadow: inset 0 0 0 1px rgba(240, 192, 120, 0.42);
+}
+.top .btn-blue,
+.top .btn-ghost {
+	background: none;
+	color: #eef3ff;
+	box-shadow: inset 0 0 0 1px rgba(238, 243, 255, 0.16);
+}
+@media (hover: hover) {
+	.top .btn-orange:hover {
+		transform: none;
+		background: rgba(227, 154, 42, 0.16);
+		box-shadow: inset 0 0 0 1px rgba(244, 204, 140, 0.7);
+		color: #fff3dd;
+	}
+	.top .btn-blue:hover,
+	.top .btn-ghost:hover {
+		transform: none;
+		background: rgba(238, 243, 255, 0.07);
+		box-shadow: inset 0 0 0 1px rgba(238, 243, 255, 0.3);
+	}
 }
 .btn[disabled] {
 	opacity: 0.45;
@@ -2346,12 +2396,20 @@ dialog::backdrop {
 	transform: none;
 }
 
-/* The phone menu button: clear glass on navy, as on tejido.org. */
+/* The phone menu button: tejido.org's small header button, 38px with 9px corners. */
 .menu-btn {
+	width: 44px;
+	height: 38px;
 	background: transparent;
-	border: 1px solid rgba(238, 243, 255, 0.22);
-	border-radius: 5px;
-	box-shadow: none;
+	border: 0;
+	border-radius: 9px;
+	box-shadow: inset 0 0 0 1px rgba(238, 243, 255, 0.16);
+}
+.menu-btn span:first-child {
+	top: 14px;
+}
+.menu-btn span:last-child {
+	top: 22px;
 }
 .menu-btn span {
 	background: var(--text);
@@ -2597,17 +2655,19 @@ textarea {
 	border-radius: 5px;
 }
 
-/* The header's language button and menus: hairline 5px buttons, as on tejido.org. */
+/* The header's language button: tejido.org's small header button, 38px, 9px corners. */
 .dd-btn {
 	color: var(--text);
-	border-radius: 5px;
+	border-radius: 9px;
 	/* The first site's rule sets the font with !important; this one has to as well. */
 	font: 500 14px var(--sans) !important;
 }
 .lang-dd .dd-btn {
+	height: 38px;
+	min-height: 38px;
 	background: transparent;
-	border: 1px solid rgba(238, 243, 255, 0.22);
-	box-shadow: none;
+	border: 0;
+	box-shadow: inset 0 0 0 1px rgba(238, 243, 255, 0.16);
 }
 
 /* "How it works": the steps sit on navy glass; the number is the marigold knot. */

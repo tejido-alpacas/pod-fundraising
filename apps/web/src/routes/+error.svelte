@@ -35,10 +35,12 @@
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
-		padding: 0 1rem;
-		border: 1.5px solid var(--a);
-		border-radius: 8px;
-		background: var(--surface);
+		padding: 0 1.25rem;
+		border-radius: 11px;
+		/* tejido.org's calm secondary on navy: quiet glass with a hairline edge. */
+		background: rgba(238, 243, 255, 0.07);
+		box-shadow: inset 0 0 0 1px rgba(238, 243, 255, 0.14);
+		color: #eef3ff;
 		font-weight: 600;
 		text-decoration: none;
 	}
