@@ -1,12 +1,24 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { Banner, Button, Icon, StatusBadge, type IconName } from '@tejido/ui';
 	import { shortDay } from '#lib/dates.ts';
 	import { needsYou } from '#lib/due.ts';
 	import FieldPage from '#lib/FieldPage.svelte';
+	import { greetingFor } from '#lib/home.ts';
+	import MilestoneThread from '#lib/MilestoneThread.svelte';
 	import { cadencePhrase, ROLES, roleName } from '#lib/roles.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	/**
+	 * "Good morning", by the hour on the person's own phone. The server does not know their
+	 * time of day, so until the page has loaded it says "Hello".
+	 */
+	let greeting = $state('Hello');
+	onMount(() => {
+		greeting = greetingFor(new Date().getHours());
+	});
 
 	const milestones = $derived(data.viewer === 'party' ? data.milestones : []);
 	/** What this person has to do themselves, soonest first. */
@@ -104,8 +116,23 @@
 		subtitle="{party.name} · {roleName(party)}"
 		tabs={{ current: '/', incompleteReports: incomplete }}
 	>
-		<p class="text-eyebrow">Your project</p>
-		<h1>{campaign.title}</h1>
+		<div class="app-intro">
+			<p class="text-eyebrow">{greeting}, {party.name}</p>
+			<h1>{campaign.title}</h1>
+			{#if data.confirmers.length > 0}
+				<p class="app-intro__meta">
+					Confirmed by
+					{#each data.confirmers as confirmer, index (confirmer.name)}
+						{index === 0 ? '' : index === data.confirmers.length - 1 ? ' and ' : ', '}<span
+							class="app-intro__who">{confirmer.name}</span
+						>{#if confirmer.title}<span class="app-dot" aria-hidden="true">·</span><span
+								class="tj-vh"
+								>,
+							</span>{confirmer.title}{/if}
+					{/each}
+				</p>
+			{/if}
+		</div>
 		<p class="tj-fieldpage__lede">
 			{#if confirmer}
 				{ROLES.confirmer.does}
@@ -113,6 +140,18 @@
 				You log your work {cadencePhrase(campaign.cadence)} and report each milestone when it is done.
 			{/if}
 		</p>
+
+		{#if data.photo}
+			<figure class="app-photo">
+				<img
+					src={data.photo.url}
+					alt={data.photo.caption ?? 'The latest photo filed on this project'}
+					loading="lazy"
+				/>
+			</figure>
+		{/if}
+
+		<MilestoneThread knots={data.thread} />
 
 		{#if !party.walletsLinked}
 			<Banner
@@ -208,6 +247,10 @@
 					</li>
 				{/each}
 			</ul>
+			<p class="app-footnote">
+				<Icon name="eye" size={16} />
+				<span>Every report you file is public, under your name.</span>
+			</p>
 		</section>
 
 		{#if milestones.length > 0}
@@ -267,6 +310,66 @@
 	/* A heading, so it takes the heading font (EB Garamond). */
 	.app-cardtitle {
 		font: 400 22px/28px var(--font-serif);
+	}
+	.app-intro {
+		display: grid;
+		gap: var(--space-1);
+	}
+	.app-intro :global(h1),
+	.app-intro .text-eyebrow {
+		margin: 0;
+	}
+	.app-intro__meta {
+		margin: var(--space-1) 0 0;
+		font-size: 13px;
+		line-height: 18px;
+		color: var(--text-muted);
+	}
+	.app-intro__who {
+		color: var(--text-secondary);
+	}
+	.app-dot {
+		margin: 0 0.45em;
+		opacity: 0.5;
+	}
+	.app-photo {
+		margin: 0;
+		height: 128px;
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+	}
+	.app-photo img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.app-photo img {
+			animation: app-drift 18s ease-in-out infinite alternate;
+		}
+	}
+	@keyframes app-drift {
+		from {
+			transform: scale(1.08);
+		}
+		to {
+			transform: scale(1);
+		}
+	}
+	.app-footnote {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--space-2);
+		align-items: start;
+		margin: var(--space-3) 0 0;
+		font-size: 13px;
+		line-height: 18px;
+		color: var(--text-muted);
+	}
+	.app-footnote > :global(.tj-icon) {
+		margin-top: 1px;
+		color: var(--icon);
 	}
 	.app-center {
 		text-align: center;

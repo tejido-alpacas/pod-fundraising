@@ -55,14 +55,25 @@ afterEach(async () => {
 });
 
 // A whole RequestEvent cannot be built outside SvelteKit; these loads use only `locals`.
-const locals = (session: Session | null) => ({ locals: { ctx: { db: test.db, qatom }, session } });
+const config = { OIDC_REDIRECT_URI: 'https://app.tejido.test/auth/callback' };
+const locals = (session: Session | null) => ({
+	locals: { ctx: { db: test.db, config, qatom }, session }
+});
 const home = (session: Session | null) =>
 	pageLoad(locals(session) as unknown as Parameters<typeof pageLoad>[0]);
 const header = (session: Session | null) =>
 	layoutLoad(locals(session) as unknown as Parameters<typeof layoutLoad>[0]);
 
-/** Everything that must never be sent to a browser, for every party in the fixtures. */
-function expectNothingPrivate(sent: unknown, viewer: typeof contractor | null) {
+/**
+ * Everything that must never be sent to a browser, for every party in the fixtures. `named` are
+ * the parties whose name, and only their name, the viewer may be sent: whoever confirms the
+ * viewer's own milestones (the owner, 13 December 2026).
+ */
+function expectNothingPrivate(
+	sent: unknown,
+	viewer: typeof contractor | null,
+	named: readonly (typeof contractor)[] = []
+) {
 	const text = JSON.stringify(sent);
 	for (const party of fixtures.parties) {
 		expect(text).not.toContain(party.reporterCode);
@@ -71,7 +82,7 @@ function expectNothingPrivate(sent: unknown, viewer: typeof contractor | null) {
 		// A person sees their own email address and nobody else's.
 		if (party.id !== viewer?.id) {
 			expect(text).not.toContain(party.email);
-			expect(text).not.toContain(party.name);
+			if (!named.includes(party)) expect(text).not.toContain(party.name);
 		}
 	}
 	expect(text).not.toContain(fixtures.campaign.creatorEmail);
@@ -131,9 +142,19 @@ describe('the home page', () => {
 					overdueDays: 0,
 					overdue: false
 				}
-			]
+			],
+			// Who confirms their work, by name: they are both on the campaign.
+			confirmers: [{ name: headTeacher.name, title: headTeacher.title }],
+			// Every milestone of the campaign, as the campaign page shows it; their next one marked.
+			thread: [
+				{ position: 1, status: 'confirmed', overdue: false, next: false },
+				{ position: 2, status: 'in-progress', overdue: false, next: true },
+				{ position: 3, status: 'claimed', overdue: false, next: false }
+			],
+			// The fixtures' photos are not in Tejido's store, so donors are not shown them.
+			photo: null
 		});
-		expectNothingPrivate(sent, contractor);
+		expectNothingPrivate(sent, contractor, [headTeacher]);
 	});
 
 	it('marks a milestone overdue once its date has passed without a claim', async () => {
@@ -153,6 +174,7 @@ describe('the home page', () => {
 		expect(sent).toMatchObject({
 			viewer: 'party',
 			incompleteReports: 1,
+			confirmers: [{ name: headTeacher.name, title: headTeacher.title }],
 			milestones: [
 				{
 					id: 'm3-books-delivered',
@@ -166,7 +188,8 @@ describe('the home page', () => {
 				}
 			]
 		});
-		expectNothingPrivate(sent, supplier);
+		// The head teacher's name, never the contractor's: they confirm nothing of the supplier's.
+		expectNothingPrivate(sent, supplier, [headTeacher]);
 	});
 
 	it('shows the confirmer what is waiting for them to confirm', async () => {
