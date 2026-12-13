@@ -146,15 +146,20 @@ test('the home page leads to Give, Explore, About and Start a campaign', async (
 }) => {
 	await page.goto(`${cfg.siteUrl}/`);
 	const main = page.getByRole('main');
+	// The hero's two buttons.
 	for (const [name, path] of [
 		[/^Give now/, '/needs'],
-		[/^Explore/, '/explore'],
-		[/^Find where to help/, '/explore'],
-		[/^Open needs/, '/needs'],
-		[/^How it works/, '/about'],
 		[/^Start a campaign/, '/campaigns/new']
 	] as const) {
 		await expect(main.getByRole('link', { name }).first()).toHaveAttribute('href', path);
+	}
+	// Explore, Open needs and How it works are in the header's links and the tab bar.
+	for (const [name, path] of [
+		[/^Explore/, '/explore'],
+		[/^Open needs/, '/needs'],
+		[/^How it works/, '/about']
+	] as const) {
+		await expect(page.getByRole('link', { name }).first()).toHaveAttribute('href', path);
 	}
 	await waypoint(page, 'home');
 

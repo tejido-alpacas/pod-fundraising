@@ -30,14 +30,53 @@ test.use({ storageState: { cookies: [], origins: [] }, actionTimeout: 15_000 });
  * lib/site-words.ts.
  */
 const HOME_HEADINGS: Row[] = [
+	['Encuentra dónde encajas', 'Find where you fit', 'Trouvez votre place', 'Encontre seu lugar'],
 	[
-		'¿Qué quieres hacer?',
-		'What do you want to do?',
-		'Que voulez-vous faire ?',
-		'O que você quer fazer?'
-	],
-	['Así funciona', 'How it works', 'Comment ça marche', 'Como funciona'],
-	['Encuentra dónde encajas', 'Find where you fit', 'Trouvez votre place', 'Encontre seu lugar']
+		'Tres pasos, con prueba en cada uno.',
+		'Three steps, with proof at each one.',
+		'Trois étapes, avec une preuve à chacune.',
+		'Três passos, com prova em cada um.'
+	]
+];
+/** The home page's three woven steps (ThreeSteps.svelte). */
+const HOME_STEPS: { title: Row; text: Row }[] = [
+	{
+		title: ['Tú das', 'You give', 'Vous donnez', 'Você doa'],
+		text: [
+			'A través del pago de Qatom. Recibes un recibo.',
+			"Through Qatom's checkout. You get a receipt.",
+			'Par le paiement de Qatom. Vous recevez un reçu.',
+			'Pelo pagamento da Qatom. Você recebe um recibo.'
+		]
+	},
+	{
+		title: [
+			'Se informa el trabajo',
+			'The work is reported',
+			'Le travail est rapporté',
+			'O trabalho é relatado'
+		],
+		text: [
+			'Quienes hacen la obra registran su trabajo y reclaman cada hito, con fotos.',
+			'The people doing it log their work and claim each milestone, with photos.',
+			'Celles et ceux qui le font consignent leur travail et déclarent chaque étape, avec des photos.',
+			'Quem faz a obra registra o trabalho e declara cada etapa, com fotos.'
+		]
+	},
+	{
+		title: [
+			'Alguien lo confirma',
+			'Someone confirms it',
+			"Quelqu'un le confirme",
+			'Alguém confirma'
+		],
+		text: [
+			'La persona nombrada para cada hito lo confirma, en público.',
+			'The person named for each milestone signs it off, in public.',
+			'La personne nommée pour chaque étape la valide, en public.',
+			'A pessoa indicada para cada etapa a confirma, em público.'
+		]
+	}
 ];
 const STEPS: { title: Row; text: Row }[] = [
 	{
@@ -255,13 +294,13 @@ const counted = (lang: Lang, count: number) =>
 	count === 1 ? ONE_RESULT[AT[lang]] : RESULTS[AT[lang]].replace('{n}', String(count));
 
 /** The three numbered steps, in order, each with its title and its sentence. */
-async function expectSteps(main: Locator, lang: Lang): Promise<void> {
+async function expectSteps(main: Locator, lang: Lang, all = STEPS): Promise<void> {
 	const steps = main
 		.getByRole('list')
-		.filter({ hasText: within(STEPS[0]?.title[AT[lang]] ?? '') })
+		.filter({ hasText: within(all[0]?.title[AT[lang]] ?? '') })
 		.getByRole('listitem');
-	await expect(steps).toHaveCount(STEPS.length);
-	for (const [index, step] of STEPS.entries()) {
+	await expect(steps).toHaveCount(all.length);
+	for (const [index, step] of all.entries()) {
 		await expect(steps.nth(index).getByRole('heading', { level: 3 })).toHaveText(
 			whole(step.title[AT[lang]])
 		);
@@ -281,13 +320,13 @@ for (const lang of LANGS) {
 		await page.goto(`${cfg.siteUrl}/lang?to=${lang}&back=%2F`);
 		await expect(page.locator('html')).toHaveAttribute('lang', lang);
 
-		// Home: its three sections, and the three "how it works" steps.
+		// Home: its two sections, and its three woven steps.
 		for (const heading of HOME_HEADINGS) {
 			await expect(
 				main.getByRole('heading', { level: 2, name: whole(say(heading)) })
 			).toBeVisible();
 		}
-		await expectSteps(main, lang);
+		await expectSteps(main, lang, HOME_STEPS);
 		await expectNothingUnfinished(page);
 
 		// About: the same three steps, then six questions. Each answer shows when its question is opened.
