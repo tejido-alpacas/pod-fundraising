@@ -299,7 +299,7 @@
 		background-image: linear-gradient(var(--state-hover), var(--state-hover));
 	}
 	.app-task > :global(.tj-icon:first-child) {
-		color: var(--accent);
+		color: var(--icon);
 	}
 	.app-task > :global(.tj-icon:last-child) {
 		color: var(--text-muted);

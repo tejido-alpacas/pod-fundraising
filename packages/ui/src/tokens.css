@@ -20,14 +20,14 @@
 	--text-primary: #0b1633;
 	--text-secondary: #2a3a5c;
 	--text-muted: #5a6a88;
-	--text-on-accent: #0b1633; /* navy on marigold: 5:1 and up. Cream on marigold is under 4:1 */
+	--text-on-accent: #10234f; /* dark lettering on marigold (5.47:1). Never cream or white */
 	--text-on-secondary: #ffffff;
 	--text-on-critical: #ffffff;
 	--border: #d8deea;
 	--border-strong: #8090ae;
-	--accent: #c47614; /* deep marigold: fills, primary buttons (glass on top), icons (3.5:1 on white) */
-	--accent-hover: #a8650e;
-	--accent-pressed: #8a5208;
+	--accent: #d68a24; /* marigold: fills and primary buttons (gradient #F0AA45 to #D68A24) */
+	--accent-hover: #e39a2a;
+	--accent-pressed: #cc8220;
 	--accent-subtle: #fcf1de;
 	--link: #16306b;
 	--secondary: #16306b;
@@ -55,7 +55,7 @@
 	--status-confirmed-icon: #b86e12;
 	--status-confirmed-bg: #fcf1de;
 	--status-confirmed-border: #f0c27a;
-	--status-confirmed-solid: #c47614;
+	--status-confirmed-solid: #d68a24;
 	--status-attention-text: #8a3a14;
 	--status-attention-icon: #a8481c;
 	--status-attention-bg: #fbe9e0;
@@ -82,10 +82,10 @@
 	--text-primary: #eef3ff;
 	--text-secondary: #c9d6f0;
 	--text-muted: #9db0d6;
-	--text-on-accent: #fff8ec;
+	--text-on-accent: #10234f;
 	--border: rgba(238, 243, 255, 0.14);
 	--border-strong: rgba(238, 243, 255, 0.32);
-	--accent: #e39a2a;
+	--accent: #e39a2a; /* buttons: gradient #F0AA45 to #D68A24 with #10234F text */
 	--accent-hover: #eaa94a;
 	--accent-pressed: #c47614;
 	--accent-subtle: rgba(227, 154, 42, 0.12);

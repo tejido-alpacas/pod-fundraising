@@ -1,35 +1,226 @@
 /*
-	The App's look (app.tejido.net), December 2026: the look of tejido.org, on the light surface.
+	The App's look (app.tejido.net): "navy to sky", chosen by Susana on 12 December 2026.
+	Source: the rebrand package's DESIGN-SYSTEM.md ("Field app", "Interaction and haptics",
+	"Minimal, flat structure"), its interaction.css, and the mockups AppHomeMix and AppChatMix.
 
-	Loaded last by styles.css, which only the App uses. It replaces first-site.css (the first
-	site's Rubik and Poppins, bright blues, floating rounded bars), which is no longer loaded.
+	Loaded last by styles.css, which only the App uses. It replaces first-site.css, which is no
+	longer loaded.
 
-	- A flat navy header bar, full width, with a hairline at the bottom. White wordmark on it;
-	  the avatar where the header shows a project's name instead.
-	- The page stays light (--bg-page), the easiest to read outdoors on a phone.
-	- Primary buttons are marigold liquid glass with 5px corners and NAVY text: on marigold,
-	  navy is 5:1 to 8.7:1, while cream is under 4:1 at the App's 16px. (DESIGN-SYSTEM.md
-	  allows this for the light field app.)
-	- No pills: buttons 5px, cards 4-6px. Dots are the only circles.
-	- Status colours keep their words and shapes; only their colours come from tokens.css.
+	How the two halves work on pages of any length
+	-----------------------------------------------
+	The mockups are one phone screen tall; real pages are not, and the chat grows. Text that sits
+	straight on the background must stay readable, and no text colour works on both navy and sky.
+	So the turn from navy to sky always happens BEHIND A CARD (cards are glass, readable on either):
+	- Everything in .tj-screen starts on navy: the navy tokens below, dark navy glass cards.
+	- A small script (apps/app/src/lib/sky.ts) picks the card that crosses the middle of the first
+	  screen (on the chat: the reply box), sets --sky-from and --sky-to to that card's top and
+	  bottom, and marks what comes after it data-zone="sky": navy text, frosted white glass.
+	- Without the script the whole page simply stays navy, which is readable.
+	- The dock at the bottom (the main action, the tab bar, the reply box) and the review card
+	  ("Check before filing") are always on the sky side.
+
+	Type: EB Garamond for page titles, labels in italic and card titles; Instrument Sans for the
+	rest, at 400 and 500 only (no 600 or bold in the field app). Marigold only on the main action.
 */
 
-/* ---------- Type ---------- */
-body,
-.tj-screen {
-	font-family: var(--font-sans);
+/* ---------- Two typefaces, two weights ---------- */
+/* The App's own names for the two typefaces. Every weight from 500 up is drawn with the 500
+   file, so nothing in the App is ever bolder than 500, and no browser fakes a bold. */
+@font-face {
+	font-family: 'Tejido Field Sans';
+	src: url('/fonts/is-400.woff2') format('woff2');
+	font-weight: 100 450;
+	font-style: normal;
+	font-display: swap;
 }
-/* Headings in EB Garamond, regular weight: the serif carries the voice, not boldness. */
-.tj-screen :is(h1, h2) {
-	font-family: var(--font-serif);
-	font-weight: 400;
-	letter-spacing: -0.005em;
+@font-face {
+	font-family: 'Tejido Field Sans';
+	src: url('/fonts/is-500.woff2') format('woff2');
+	font-weight: 451 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Tejido Field Serif';
+	src: url('/fonts/ebg-400.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Tejido Field Serif';
+	src: url('/fonts/ebg-400i.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: italic;
+	font-display: swap;
 }
 
-/* A page's title: EB Garamond, 30px on a phone. */
-.tj-fieldpage h1 {
-	font: 400 30px/36px var(--font-serif);
-	letter-spacing: -0.005em;
+/* ---------- The navy tokens: the default inside the App ---------- */
+.tj-screen {
+	--font-sans:
+		'Tejido Field Sans', 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial,
+		sans-serif;
+	--font-serif: 'Tejido Field Serif', 'EB Garamond', Georgia, 'Times New Roman', serif;
+
+	color-scheme: dark;
+	--text-primary: #f2f6ff;
+	--text-secondary: #c9d8f5;
+	--text-muted: #9db0d6;
+	--label: #9ebeff; /* serif italic labels: periwinkle */
+	--icon: #f2f6ff;
+	--btn-line: rgba(220, 230, 251, 0.6);
+	--glass-blur: blur(18px);
+	--bg-page: transparent;
+	--bg-sunken: rgba(8, 17, 42, 0.45);
+	--surface: rgba(14, 29, 68, 0.74); /* dark navy glass */
+	--surface-2: rgba(14, 29, 68, 0.55);
+	--surface-raised: rgba(14, 29, 68, 0.88);
+	--overlay: rgba(5, 10, 26, 0.7);
+	--border: rgba(158, 190, 255, 0.22);
+	--border-strong: rgba(158, 190, 255, 0.45);
+	--link: #dce6fb;
+	--secondary: #9ebeff;
+	--secondary-subtle: rgba(158, 190, 255, 0.12);
+	--funding: #f2f6ff;
+	--accent: #e39a2a;
+	--accent-hover: #eaa94a;
+	--accent-pressed: #d68a24;
+	--accent-subtle: rgba(227, 154, 42, 0.14);
+	--text-on-accent: #10234f;
+	--focus-ring: #9ebeff;
+	--state-hover: rgba(242, 246, 255, 0.07);
+	--state-pressed: rgba(242, 246, 255, 0.13);
+	--disabled-bg: rgba(242, 246, 255, 0.06);
+	--disabled-text: #9db0d6;
+	--disabled-border: rgba(242, 246, 255, 0.16);
+	--status-neutral-text: #c9d8f5;
+	--status-neutral-icon: #9db0d6;
+	--status-neutral-bg: rgba(242, 246, 255, 0.06);
+	--status-neutral-border: rgba(242, 246, 255, 0.24);
+	--status-record-text: #c9d8f5;
+	--status-record-icon: #c9d8f5;
+	--status-record-bg: rgba(158, 190, 255, 0.1);
+	--status-record-border: rgba(201, 216, 245, 0.42);
+	--status-progress-text: #b9ccf2;
+	--status-progress-icon: #9ebeff;
+	--status-progress-bg: rgba(158, 190, 255, 0.12);
+	--status-progress-border: rgba(158, 190, 255, 0.45);
+	--status-confirmed-text: #f0b45a;
+	--status-confirmed-icon: #e39a2a;
+	--status-confirmed-bg: rgba(227, 154, 42, 0.12);
+	--status-confirmed-border: rgba(227, 154, 42, 0.6);
+	--status-confirmed-solid: #d68a24;
+	--status-attention-text: #ffd3bb; /* overdue: soft peach */
+	--status-attention-icon: #ffb48c;
+	--status-attention-bg: rgba(255, 180, 140, 0.12);
+	--status-attention-border: rgba(255, 180, 140, 0.45);
+	--status-critical-text: #f8a898;
+	--status-critical-icon: #f08a7a;
+	--status-critical-bg: rgba(240, 138, 122, 0.12);
+	--status-critical-border: rgba(240, 138, 122, 0.5);
+	--critical: #f08a7a;
+	--critical-hover: #f4a294;
+	--text-on-critical: #0b1633;
+	--shadow-1: 0 1px 2px rgba(0, 0, 0, 0.18), 0 6px 18px rgba(3, 8, 24, 0.22);
+	--shadow-2: 0 8px 24px rgba(3, 8, 24, 0.3), 0 24px 60px rgba(3, 8, 24, 0.3);
+
+	/* Where the sky begins and ends: set by sky.ts. Unset, the whole page stays navy. */
+	--sky-from: 100%;
+	--sky-to: 100%;
+
+	font-family: var(--font-sans);
+	color: var(--text-primary);
+	-webkit-font-smoothing: antialiased;
+	background:
+		radial-gradient(110% 38% at 100% 0%, rgba(46, 79, 209, 0.36), rgba(46, 79, 209, 0) 60%) top /
+			100% 100svh no-repeat,
+		linear-gradient(
+			180deg,
+			#0b1633 0,
+			#12275c calc(var(--sky-from) * 0.65),
+			#1e3f8f var(--sky-from),
+			#5e9be3 calc(var(--sky-from) + (var(--sky-to) - var(--sky-from)) * 0.45),
+			#8dc8f5 calc(var(--sky-from) + (var(--sky-to) - var(--sky-from)) * 0.8),
+			#a6d6f8 var(--sky-to)
+		);
+	background-color: #a6d6f8;
+}
+
+/* ---------- The sky tokens: after the turn, and in the dock and the review card ---------- */
+.tj-screen [data-zone='sky'],
+.tj-screen .app-dock,
+.tj-screen .tj-composer,
+.tj-screen .tj-review {
+	color-scheme: light;
+	--text-primary: #0b1633;
+	--text-secondary: #2a3a5c;
+	--text-muted: #33456b; /* 5.3:1 on the palest blue it can sit on */
+	--label: #33456b;
+	--icon: #16306b;
+	--btn-line: #16306b;
+	--bg-sunken: rgba(255, 255, 255, 0.4);
+	--surface: rgba(255, 255, 255, 0.72); /* frosted white glass */
+	--surface-2: rgba(255, 255, 255, 0.55);
+	--surface-raised: rgba(255, 255, 255, 0.9);
+	--overlay: rgba(11, 22, 51, 0.55);
+	--border: rgba(22, 48, 107, 0.16);
+	--border-strong: rgba(22, 48, 107, 0.45);
+	--link: #16306b;
+	--secondary: #16306b;
+	--secondary-subtle: rgba(22, 48, 107, 0.08);
+	--funding: #0b1633;
+	--accent: #d68a24;
+	--accent-hover: #e39a2a;
+	--accent-pressed: #c47614;
+	--accent-subtle: rgba(214, 138, 36, 0.14);
+	--focus-ring: #2e4fd1;
+	--state-hover: rgba(22, 48, 107, 0.06);
+	--state-pressed: rgba(22, 48, 107, 0.12);
+	--disabled-bg: rgba(255, 255, 255, 0.4);
+	--disabled-text: #4a5c80;
+	--disabled-border: rgba(22, 48, 107, 0.16);
+	--status-neutral-text: #3f4d68;
+	--status-neutral-icon: #4a5c80;
+	--status-neutral-bg: rgba(238, 241, 247, 0.9);
+	--status-neutral-border: #c9d1e0;
+	--status-record-text: #16306b;
+	--status-record-icon: #16306b;
+	--status-record-bg: rgba(233, 238, 248, 0.9);
+	--status-record-border: #b5c2de;
+	--status-progress-text: #1f4f9e;
+	--status-progress-icon: #2a5cb0;
+	--status-progress-bg: rgba(231, 238, 250, 0.9);
+	--status-progress-border: #a9bfe3;
+	--status-confirmed-text: #8a4f05;
+	--status-confirmed-icon: #b86e12;
+	--status-confirmed-bg: rgba(252, 241, 222, 0.92);
+	--status-confirmed-border: #f0c27a;
+	--status-confirmed-solid: #d68a24;
+	--status-attention-text: #8a3a14;
+	--status-attention-icon: #a8481c;
+	--status-attention-bg: rgba(251, 233, 224, 0.92);
+	--status-attention-border: #e8a27a;
+	--status-critical-text: #9c2e19;
+	--status-critical-icon: #a8321c;
+	--status-critical-bg: rgba(251, 235, 231, 0.92);
+	--status-critical-border: #e3a090;
+	--critical: #a8321c;
+	--critical-hover: #8f2a17;
+	--text-on-critical: #ffffff;
+	--shadow-1: 0 1px 2px rgba(11, 22, 51, 0.06), 0 6px 18px rgba(11, 22, 51, 0.1);
+	color: var(--text-primary);
+}
+
+/* ---------- Type ---------- */
+.tj-screen :is(h1, h2, h3) {
+	font-weight: 400;
+}
+/* The page title: EB Garamond 30/34. */
+.tj-fieldpage h1,
+.tj-errorpage h1,
+.tj-pagehead h1 {
+	font: 400 30px/34px var(--font-serif);
+	letter-spacing: -0.01em;
 	text-wrap: balance;
 }
 @container (min-width: 900px) {
@@ -38,47 +229,88 @@ body,
 		line-height: 44px;
 	}
 }
-/* Section headings: EB Garamond too. */
+/* Section headings: serif, 22/28. */
 .tj-section__title {
-	font: 400 24px/30px var(--font-serif);
+	font: 400 22px/28px var(--font-serif);
 }
-/* Labels over a title ("Your project"): italic serif in sentence case, never small capitals.
-   Deep marigold text, 5.9:1 on the page. The old class (.eyebrow) follows. */
+/* Labels over a title ("Your project"): serif italic, sentence case, never small capitals. */
 .text-eyebrow,
 .eyebrow,
 .tj-errorpage__code {
 	font: italic 400 18px/24px var(--font-serif);
 	letter-spacing: 0;
 	text-transform: none;
-	color: var(--status-confirmed-text);
+	color: var(--label);
+}
+.tj-fieldpage__lede {
+	color: var(--text-secondary);
+}
+/* Card titles: Instrument Sans 500, never bold. */
+.tj-screen :is(strong, b, th, dt) {
+	font-weight: 500;
 }
 
-/* ---------- Header: a flat navy bar ---------- */
+/* ---------- Icons: 2.1px strokes, white on navy, deep blue on sky ---------- */
+.tj-screen .tj-icon {
+	stroke-width: 2.1;
+}
+.tj-msg__who .tj-icon,
+.tj-picker__opt .tj-icon,
+.tj-fieldheader__mark,
+.tj-screen .app-task > .tj-icon:first-child {
+	color: var(--icon);
+}
+
+/* ---------- Glass: every card is one surface ---------- */
+.tj-screen
+	:is(
+		.tj-card,
+		.tj-msrows,
+		.tj-inform,
+		.tj-banner,
+		.tj-upload,
+		.tj-attach,
+		.tj-picker__opt,
+		.tj-mscard,
+		.tj-toolresult,
+		.tj-review,
+		.tj-msg__bubble,
+		.app-task
+	) {
+	-webkit-backdrop-filter: var(--glass-blur) saturate(1.3);
+	backdrop-filter: var(--glass-blur) saturate(1.3);
+}
+.tj-screen [data-zone='sky'] :is(.tj-card, .tj-msrows, .tj-upload, .tj-mscard, .app-task) {
+	border-color: rgba(255, 255, 255, 0.95);
+}
+
+/* ---------- Header: navy glass, flat, a hairline at the bottom ---------- */
 .tj-fieldheader {
-	--fh-text: #eef3ff;
-	--fh-text-2: #c9d6f0;
-	--fh-line: rgba(238, 243, 255, 0.14);
-	min-height: 60px;
-	padding: 6px 8px 6px 12px;
-	background: #0b1633;
-	color: var(--fh-text);
-	border-bottom: 1px solid var(--fh-line);
+	min-height: 64px;
+	padding: 6px 10px 6px 16px;
+	background: rgba(11, 22, 51, 0.72);
+	-webkit-backdrop-filter: blur(18px) saturate(1.3);
+	backdrop-filter: blur(18px) saturate(1.3);
+	color: var(--text-primary);
+	border-bottom: 1px solid rgba(158, 190, 255, 0.14);
 }
 .tj-fieldheader__title p {
-	color: var(--fh-text);
+	color: var(--text-primary);
+	font-weight: 500;
 }
 .tj-fieldheader__title small {
-	color: var(--fh-text-2);
+	color: #dce6fb;
+	font-size: 14px;
 }
 .tj-fieldheader__home {
-	color: var(--fh-text);
+	color: var(--text-primary);
 }
 .tj-fieldheader__home--logo {
 	padding-inline: 0;
 }
-/* The avatar (a navy tile) beside a project's name. */
+/* The avatar beside a project's name. */
 .tj-fieldheader__home--logo img {
-	height: 36px;
+	height: 34px;
 	width: auto;
 	border-radius: 8px;
 }
@@ -88,28 +320,16 @@ body,
 	border-radius: 0;
 }
 .tj-fieldheader .tj-btn--icon {
-	color: var(--fh-text);
+	color: var(--text-primary);
 }
-.tj-fieldheader .tj-btn--icon:hover {
-	background: rgba(238, 243, 255, 0.08);
-}
-/* Focus shows on navy: a marigold ring. */
-.tj-fieldheader :focus-visible {
-	outline-color: #e39a2a;
-}
-/* The buttons at the header's end (Sign in, Sign out): clear glass on navy, 5px corners. */
+/* Sign in and Sign out: a quiet hairline button on navy. */
 .tj-fieldheader__end .tj-btn {
 	padding: 0 14px;
-	border: 1px solid rgba(238, 243, 255, 0.22);
-	border-radius: var(--radius-md);
-	background: rgba(22, 48, 107, 0.38);
-	color: var(--fh-text);
+	border: 1px solid rgba(220, 230, 251, 0.32);
+	background: transparent;
+	color: var(--text-primary);
 	font-size: 15px;
-	font-weight: 500;
-}
-.tj-fieldheader__end .tj-btn:hover {
-	background: rgba(22, 48, 107, 0.7);
-	border-color: rgba(238, 243, 255, 0.4);
+	font-weight: 400;
 }
 
 /* The page links, inside the bar. On a narrow screen they are its second row. */
@@ -124,17 +344,17 @@ body,
 }
 .tj-fieldnav a {
 	padding: 0 10px;
-	color: var(--fh-text-2);
-	font-weight: 500;
+	color: var(--text-secondary);
+	font-weight: 400;
 }
 .tj-fieldnav a:hover {
-	color: var(--fh-text);
+	color: var(--text-primary);
 }
 .tj-fieldnav a[aria-current='page'] {
-	color: var(--fh-text);
+	color: var(--text-primary);
+	font-weight: 500;
 	box-shadow: inset 0 -2px 0 #e39a2a;
 }
-
 @container (min-width: 1000px) {
 	.tj-fieldheader {
 		gap: 24px;
@@ -164,10 +384,19 @@ body,
 	}
 }
 
-/* ---------- The phone's tab bar: flat, full width, a hairline on top ---------- */
+/* ---------- The dock: the main action and the tab bar, on the sky ---------- */
+.tj-stickyactions {
+	background: rgba(166, 214, 248, 0.55);
+	-webkit-backdrop-filter: blur(18px) saturate(1.3);
+	backdrop-filter: blur(18px) saturate(1.3);
+	border-top: 1px solid rgba(255, 255, 255, 0.7);
+	box-shadow: none;
+}
 .tj-tabbar {
-	background: #ffffff;
-	border-top: 1px solid var(--border);
+	background: rgba(255, 255, 255, 0.8);
+	-webkit-backdrop-filter: blur(18px) saturate(1.4);
+	backdrop-filter: blur(18px) saturate(1.4);
+	border-top: 1px solid rgba(255, 255, 255, 0.95);
 }
 .tj-tabbar a {
 	display: flex;
@@ -177,8 +406,11 @@ body,
 	gap: 3px;
 	min-height: 56px;
 	padding: 6px 2px;
-	color: var(--text-muted);
-	font: 500 12px/1.2 var(--font-sans);
+	color: #33456b;
+	font: 400 12px/16px var(--font-sans);
+}
+.tj-tabbar a .tj-icon {
+	color: #16306b;
 }
 .tj-tabbar a span {
 	max-width: 100%;
@@ -186,96 +418,197 @@ body,
 	white-space: nowrap;
 	text-overflow: ellipsis;
 }
-/* The current tab: navy text with a marigold line on top. Marigold text would be too light. */
+/* The current tab: navy text with a marigold line on top. */
 .tj-tabbar a[aria-current='page'] {
-	color: var(--text-primary);
-	font-weight: 600;
-	box-shadow: inset 0 2px 0 var(--accent);
-}
-.tj-tabbar a[aria-current='page'] .tj-icon {
-	color: var(--accent);
+	color: #0b1633;
+	font-weight: 500;
+	box-shadow: inset 0 2px 0 #d68a24;
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Buttons (interaction.css) ---------- */
+.tj-btn,
+.app-task,
+a.tj-msrow,
+.tj-picker__opt,
+.tj-tabbar a {
+	transition:
+		transform 0.14s cubic-bezier(0.2, 0.7, 0.2, 1),
+		box-shadow 0.14s,
+		filter 0.14s,
+		background-color 0.14s;
+	-webkit-tap-highlight-color: transparent;
+	touch-action: manipulation;
+}
 .tj-btn {
-	font-weight: 600;
-	letter-spacing: 0.005em;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	user-select: none;
 }
-/* Primary: marigold liquid glass. */
-.tj-btn--primary {
+/* Primary: marigold liquid glass with dark lettering (5.47:1 at the gradient's darkest point).
+   Never cream or white on marigold, and never darker than #D68A24 at the bottom. */
+.tj-btn--primary,
+.tj-screen .app-task.app-task--primary,
+.tj-picker__opt--primary {
 	background:
-		linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%),
-		linear-gradient(#ecaa48, #c47614);
-	color: var(--text-on-accent);
+		linear-gradient(rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 50%),
+		linear-gradient(#f0aa45, #d68a24);
+	border-color: transparent;
+	color: #10234f;
+	text-shadow: 0 1px 0 rgba(255, 240, 210, 0.5);
 	box-shadow:
-		inset 0 1px 0 rgba(255, 255, 255, 0.45),
-		0 8px 24px rgba(227, 154, 42, 0.22);
+		inset 0 1px 0 rgba(255, 255, 255, 0.42),
+		inset 0 -1px 0 rgba(120, 66, 0, 0.25),
+		0 10px 24px rgba(11, 22, 51, 0.22);
 }
-.tj-btn--primary:hover,
-.tj-btn--primary.is-hover {
-	background:
-		linear-gradient(rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0) 55%),
-		linear-gradient(#efb35a, #cc7e1a);
+.tj-screen .app-task.app-task--primary,
+.tj-picker__opt--primary {
+	--text-primary: #10234f;
+	--text-secondary: #10234f;
+	--icon: #10234f;
 }
-.tj-btn--primary:active,
-.tj-btn--primary.is-pressed {
-	background: linear-gradient(#d68f2c, #b86e12);
-	box-shadow: inset 0 1px 2px rgba(90, 50, 0, 0.25);
+.tj-btn--primary .tj-icon,
+.tj-picker__opt--primary .tj-icon,
+.tj-picker__opt--primary small {
+	color: #10234f;
 }
-/* Secondary on light: a navy hairline. */
+.tj-btn--field {
+	font-size: 16px;
+	line-height: 22px;
+}
+/* Secondary: a 1px deep-blue hairline (on navy: a pale one). */
 .tj-btn--secondary {
-	background: #ffffff;
-	color: var(--secondary);
-	border-color: #b8c2d6;
+	background-color: transparent;
+	border: 1px solid var(--btn-line);
+	color: var(--link);
 }
-.tj-btn--secondary:hover,
-.tj-btn--secondary.is-hover {
-	border-color: var(--secondary);
+.tj-btn--quiet {
+	color: var(--link);
+}
+
+@media (hover: hover) {
+	.tj-btn--primary:hover,
+	.tj-screen .app-task.app-task--primary:hover,
+	.tj-picker__opt--primary:hover {
+		filter: brightness(1.06) saturate(1.05);
+		background-image:
+			linear-gradient(rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 50%),
+			linear-gradient(#f0aa45, #d68a24);
+		box-shadow:
+			inset 0 1px 0 rgba(255, 255, 255, 0.5),
+			inset 0 -1px 0 rgba(120, 66, 0, 0.25),
+			0 14px 30px rgba(11, 22, 51, 0.28);
+	}
+	.tj-btn--secondary:hover,
+	.tj-btn--icon:hover,
+	.tj-btn--quiet:hover {
+		background-color: var(--state-hover);
+		background-image: none;
+	}
+	.tj-screen [data-zone='sky'] :is(.app-task, a.tj-msrow, .tj-picker__opt):hover {
+		background-color: rgba(255, 255, 255, 0.85);
+	}
+}
+/* Press: sink 1px and shrink to 98.5%, a deeper inner shadow, a little darker. */
+.tj-btn--primary:active,
+.tj-screen .app-task.app-task--primary:active,
+.tj-picker__opt--primary:active {
+	transform: translateY(1px) scale(0.985);
+	filter: brightness(0.94);
+	box-shadow:
+		inset 0 2px 5px rgba(110, 60, 0, 0.38),
+		0 3px 8px rgba(11, 22, 51, 0.18);
+}
+.tj-btn--secondary:active,
+.tj-btn--quiet:active,
+.tj-btn--icon:active {
+	transform: scale(0.985);
+	background-color: var(--state-pressed);
+}
+.app-task:active,
+a.tj-msrow:active,
+.tj-picker__opt:active,
+.tj-tabbar a:active {
+	transform: scale(0.99);
+	background-color: var(--state-pressed);
+}
+.tj-screen :is(.tj-btn, .app-task, a.tj-msrow, .tj-picker__opt, .tj-tabbar a):focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 3px;
 }
 .tj-btn:disabled,
 .tj-btn[aria-disabled='true'] {
+	opacity: 0.45;
 	box-shadow: none;
+	filter: none;
+	transform: none;
+	text-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.tj-btn:active,
+	.app-task:active,
+	a.tj-msrow:active,
+	.tj-picker__opt:active,
+	.tj-tabbar a:active,
+	.tj-screen .app-task.app-task--primary:active,
+	.tj-picker__opt--primary:active {
+		transform: none;
+	}
 }
 
-/* Headings in an error page: EB Garamond carries no 500 weight. */
-.tj-errorpage h1,
-.tj-pagehead h1 {
-	font-weight: 400;
-}
-
-/* Drawn as primary buttons: the first of the home page's tasks ("File a report") and the
-   first choice on the evidence page ("Take a photo"). */
-.tj-picker__opt--primary,
-.tj-screen .app-task.app-task--primary {
-	background:
-		linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%),
-		linear-gradient(#ecaa48, #c47614);
-	border-color: #c47614;
-	box-shadow:
-		inset 0 1px 0 rgba(255, 255, 255, 0.45),
-		0 8px 24px rgba(227, 154, 42, 0.22);
-}
-.tj-picker__opt--primary:hover,
-.tj-screen .app-task.app-task--primary:hover {
-	background:
-		linear-gradient(rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0) 55%),
-		linear-gradient(#efb35a, #cc7e1a);
+/* ---------- Statuses: small tags with 4px corners ---------- */
+.tj-screen .tj-badge {
+	border-radius: var(--radius-sm);
+	font-weight: 500;
 }
 
 /* ---------- Chat ---------- */
-/* The person's own messages: deep blue, white text (11:1). */
+.tj-msg__who {
+	color: var(--text-secondary);
+	font-weight: 400;
+}
+/* The person's own messages: bright blue, white text (6.7:1). */
 .tj-msg--human .tj-msg__bubble {
-	background: var(--secondary);
+	background: linear-gradient(180deg, #3d5ee3, #2e4fd1);
 	color: #ffffff;
+	border: 0;
 }
 .tj-msg--human .tj-msg__bubble a {
 	color: #ffffff;
 }
-/* The review card before filing: a marigold edge, an EB Garamond title. */
+/* The assistant's: navy glass. */
+.tj-msg--assistant .tj-msg__bubble {
+	background: var(--surface);
+	border-color: var(--border);
+}
+/* "Check before filing": the most solid white glass, a serif title. */
 .tj-review {
-	border: 1px solid var(--status-confirmed-border);
-	box-shadow: var(--shadow-1);
+	background: rgba(255, 255, 255, 0.9);
+	border: 1px solid rgba(255, 255, 255, 0.95);
+	box-shadow: 0 10px 30px rgba(11, 22, 51, 0.18);
 }
 .tj-review__title {
 	font: 400 26px/32px var(--font-serif);
+}
+/* The reply box: frosted white, on the sky. */
+.tj-composer {
+	background: rgba(166, 214, 248, 0.55);
+	-webkit-backdrop-filter: blur(18px) saturate(1.3);
+	backdrop-filter: blur(18px) saturate(1.3);
+	border-top: 1px solid rgba(255, 255, 255, 0.7);
+	box-shadow: none;
+}
+.tj-composer .tj-textarea {
+	background: rgba(255, 255, 255, 0.85);
+	border-color: rgba(255, 255, 255, 0.95);
+	border-radius: var(--radius-md);
+}
+.tj-composer .tj-btn--icon {
+	color: #16306b;
+}
+/* Send: a deep-blue arrow, no tile. Marigold is kept for the screen's main action. */
+.tj-composer .tj-btn--primary.tj-btn--icon {
+	background: transparent;
+	box-shadow: none;
+	text-shadow: none;
+	color: #16306b;
 }
