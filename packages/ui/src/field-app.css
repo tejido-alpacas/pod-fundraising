@@ -1,0 +1,281 @@
+/*
+	The App's look (app.tejido.net), December 2026: the look of tejido.org, on the light surface.
+
+	Loaded last by styles.css, which only the App uses. It replaces first-site.css (the first
+	site's Rubik and Poppins, bright blues, floating rounded bars), which is no longer loaded.
+
+	- A flat navy header bar, full width, with a hairline at the bottom. White wordmark on it;
+	  the avatar where the header shows a project's name instead.
+	- The page stays light (--bg-page), the easiest to read outdoors on a phone.
+	- Primary buttons are marigold liquid glass with 5px corners and NAVY text: on marigold,
+	  navy is 5:1 to 8.7:1, while cream is under 4:1 at the App's 16px. (DESIGN-SYSTEM.md
+	  allows this for the light field app.)
+	- No pills: buttons 5px, cards 4-6px. Dots are the only circles.
+	- Status colours keep their words and shapes; only their colours come from tokens.css.
+*/
+
+/* ---------- Type ---------- */
+body,
+.tj-screen {
+	font-family: var(--font-sans);
+}
+/* Headings in EB Garamond, regular weight: the serif carries the voice, not boldness. */
+.tj-screen :is(h1, h2) {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	letter-spacing: -0.005em;
+}
+
+/* A page's title: EB Garamond, 30px on a phone. */
+.tj-fieldpage h1 {
+	font: 400 30px/36px var(--font-serif);
+	letter-spacing: -0.005em;
+	text-wrap: balance;
+}
+@container (min-width: 900px) {
+	.tj-fieldpage h1 {
+		font-size: 38px;
+		line-height: 44px;
+	}
+}
+/* Section headings: EB Garamond too. */
+.tj-section__title {
+	font: 400 24px/30px var(--font-serif);
+}
+/* Labels over a title ("Your project"): italic serif in sentence case, never small capitals.
+   Deep marigold text, 5.9:1 on the page. The old class (.eyebrow) follows. */
+.text-eyebrow,
+.eyebrow,
+.tj-errorpage__code {
+	font: italic 400 18px/24px var(--font-serif);
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--status-confirmed-text);
+}
+
+/* ---------- Header: a flat navy bar ---------- */
+.tj-fieldheader {
+	--fh-text: #eef3ff;
+	--fh-text-2: #c9d6f0;
+	--fh-line: rgba(238, 243, 255, 0.14);
+	min-height: 60px;
+	padding: 6px 8px 6px 12px;
+	background: #0b1633;
+	color: var(--fh-text);
+	border-bottom: 1px solid var(--fh-line);
+}
+.tj-fieldheader__title p {
+	color: var(--fh-text);
+}
+.tj-fieldheader__title small {
+	color: var(--fh-text-2);
+}
+.tj-fieldheader__home {
+	color: var(--fh-text);
+}
+.tj-fieldheader__home--logo {
+	padding-inline: 0;
+}
+/* The avatar (a navy tile) beside a project's name. */
+.tj-fieldheader__home--logo img {
+	height: 36px;
+	width: auto;
+	border-radius: 8px;
+}
+/* The wordmark, when it stands for the title. */
+.tj-fieldheader__home--name img {
+	height: 32px;
+	border-radius: 0;
+}
+.tj-fieldheader .tj-btn--icon {
+	color: var(--fh-text);
+}
+.tj-fieldheader .tj-btn--icon:hover {
+	background: rgba(238, 243, 255, 0.08);
+}
+/* Focus shows on navy: a marigold ring. */
+.tj-fieldheader :focus-visible {
+	outline-color: #e39a2a;
+}
+/* The buttons at the header's end (Sign in, Sign out): clear glass on navy, 5px corners. */
+.tj-fieldheader__end .tj-btn {
+	padding: 0 14px;
+	border: 1px solid rgba(238, 243, 255, 0.22);
+	border-radius: var(--radius-md);
+	background: rgba(22, 48, 107, 0.38);
+	color: var(--fh-text);
+	font-size: 15px;
+	font-weight: 500;
+}
+.tj-fieldheader__end .tj-btn:hover {
+	background: rgba(22, 48, 107, 0.7);
+	border-color: rgba(238, 243, 255, 0.4);
+}
+
+/* The page links, inside the bar. On a narrow screen they are its second row. */
+.tj-fieldnav {
+	grid-row: 2;
+	grid-column: 1 / -1;
+	gap: 4px;
+	min-width: 0;
+	padding: 0;
+	background: none;
+	border-bottom: 0;
+}
+.tj-fieldnav a {
+	padding: 0 10px;
+	color: var(--fh-text-2);
+	font-weight: 500;
+}
+.tj-fieldnav a:hover {
+	color: var(--fh-text);
+}
+.tj-fieldnav a[aria-current='page'] {
+	color: var(--fh-text);
+	box-shadow: inset 0 -2px 0 #e39a2a;
+}
+
+@container (min-width: 1000px) {
+	.tj-fieldheader {
+		gap: 24px;
+		min-height: 68px;
+		padding: 0 24px;
+	}
+	.tj-fieldheader__home--name img {
+		height: 36px;
+	}
+}
+/* From 900px the links sit in the bar itself, between the title and the buttons at its end.
+   (Below 900px the phone's tab bar does this job.) */
+@container (min-width: 900px) {
+	.tj-fieldheader:has(> .tj-fieldnav) {
+		grid-template-columns: auto fit-content(26rem) minmax(0, 1fr) auto;
+	}
+	.tj-fieldheader > .tj-fieldnav {
+		grid-row: 1;
+		grid-column: 3;
+		align-self: stretch;
+	}
+	.tj-fieldheader > .tj-fieldnav a {
+		min-height: 100%;
+	}
+	.tj-fieldheader:has(> .tj-fieldnav) > .tj-fieldheader__end {
+		grid-column: 4;
+	}
+}
+
+/* ---------- The phone's tab bar: flat, full width, a hairline on top ---------- */
+.tj-tabbar {
+	background: #ffffff;
+	border-top: 1px solid var(--border);
+}
+.tj-tabbar a {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 3px;
+	min-height: 56px;
+	padding: 6px 2px;
+	color: var(--text-muted);
+	font: 500 12px/1.2 var(--font-sans);
+}
+.tj-tabbar a span {
+	max-width: 100%;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+/* The current tab: navy text with a marigold line on top. Marigold text would be too light. */
+.tj-tabbar a[aria-current='page'] {
+	color: var(--text-primary);
+	font-weight: 600;
+	box-shadow: inset 0 2px 0 var(--accent);
+}
+.tj-tabbar a[aria-current='page'] .tj-icon {
+	color: var(--accent);
+}
+
+/* ---------- Buttons ---------- */
+.tj-btn {
+	font-weight: 600;
+	letter-spacing: 0.005em;
+}
+/* Primary: marigold liquid glass. */
+.tj-btn--primary {
+	background:
+		linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%),
+		linear-gradient(#ecaa48, #c47614);
+	color: var(--text-on-accent);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.45),
+		0 8px 24px rgba(227, 154, 42, 0.22);
+}
+.tj-btn--primary:hover,
+.tj-btn--primary.is-hover {
+	background:
+		linear-gradient(rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0) 55%),
+		linear-gradient(#efb35a, #cc7e1a);
+}
+.tj-btn--primary:active,
+.tj-btn--primary.is-pressed {
+	background: linear-gradient(#d68f2c, #b86e12);
+	box-shadow: inset 0 1px 2px rgba(90, 50, 0, 0.25);
+}
+/* Secondary on light: a navy hairline. */
+.tj-btn--secondary {
+	background: #ffffff;
+	color: var(--secondary);
+	border-color: #b8c2d6;
+}
+.tj-btn--secondary:hover,
+.tj-btn--secondary.is-hover {
+	border-color: var(--secondary);
+}
+.tj-btn:disabled,
+.tj-btn[aria-disabled='true'] {
+	box-shadow: none;
+}
+
+/* Headings in an error page: EB Garamond carries no 500 weight. */
+.tj-errorpage h1,
+.tj-pagehead h1 {
+	font-weight: 400;
+}
+
+/* Drawn as primary buttons: the first of the home page's tasks ("File a report") and the
+   first choice on the evidence page ("Take a photo"). */
+.tj-picker__opt--primary,
+.tj-screen .app-task.app-task--primary {
+	background:
+		linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%),
+		linear-gradient(#ecaa48, #c47614);
+	border-color: #c47614;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.45),
+		0 8px 24px rgba(227, 154, 42, 0.22);
+}
+.tj-picker__opt--primary:hover,
+.tj-screen .app-task.app-task--primary:hover {
+	background:
+		linear-gradient(rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0) 55%),
+		linear-gradient(#efb35a, #cc7e1a);
+}
+
+/* ---------- Chat ---------- */
+/* The person's own messages: deep blue, white text (11:1). */
+.tj-msg--human .tj-msg__bubble {
+	background: var(--secondary);
+	color: #ffffff;
+}
+.tj-msg--human .tj-msg__bubble a {
+	color: #ffffff;
+}
+/* The review card before filing: a marigold edge, an EB Garamond title. */
+.tj-review {
+	border: 1px solid var(--status-confirmed-border);
+	box-shadow: var(--shadow-1);
+}
+.tj-review__title {
+	font: 400 26px/32px var(--font-serif);
+}

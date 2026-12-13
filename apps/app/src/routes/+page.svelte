@@ -264,9 +264,9 @@
 {/if}
 
 <style>
-	/* A heading, so it takes the heading font (Poppins in the first site's look). */
+	/* A heading, so it takes the heading font (EB Garamond). */
 	.app-cardtitle {
-		font: 600 17px/24px var(--font-serif);
+		font: 400 22px/28px var(--font-serif);
 	}
 	.app-center {
 		text-align: center;

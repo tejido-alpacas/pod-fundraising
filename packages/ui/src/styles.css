@@ -1,6 +1,8 @@
-/* Everything a root layout needs, in order: tokens, the component stylesheet, our additions,
-   and last the first site's look (its fonts, blues, page colour and corners). */
+/* Everything the App's root layout needs, in order: the two typefaces, the tokens, the component
+   stylesheet, our additions, and last the App's own look (field-app.css: the December 2026 look
+   of tejido.org on the light surface). */
+@import './fonts.css';
 @import './tokens.css';
 @import './tejido.css';
 @import './extras.css';
-@import './first-site.css';
+@import './field-app.css';
