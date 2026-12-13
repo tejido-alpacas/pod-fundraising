@@ -12,7 +12,7 @@
   With `logo`, the home link shows that picture instead of the weave mark. A logo that already
   spells the name can stand in for the title: `standsForTitle`.
   <FieldHeader title="Tejido" subtitle="Field app"
-               logo={{ src: '/tejido-logo-on-light.svg', width: 142, height: 34, standsForTitle: true }} />
+               logo={{ src: '/tejido-wordmark-white.svg', width: 83, height: 40, standsForTitle: true }} />
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
