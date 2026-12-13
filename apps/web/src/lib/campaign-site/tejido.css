@@ -2047,3 +2047,592 @@ a.card:active,
 		padding-bottom: calc(96px + env(safe-area-inset-bottom));
 	}
 }
+
+/* =====================================================================
+   December 2026: Tejido's look, as on tejido.org (the source of truth).
+   Editorial navy: EB Garamond headings, Instrument Sans text, blues with marigold as the one
+   accent, corners 4 to 6px, dark glass. This block comes last, so it outranks the first site's
+   rules above it; they are left as they were, for history. Values are tejido.org's
+   (source: tejido.org css/site.css) or the rebrand package's design system.
+   ===================================================================== */
+@font-face {
+	font-family: 'EB Garamond';
+	src: url('/fonts/ebg-400.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'EB Garamond';
+	src: url('/fonts/ebg-400i.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Instrument Sans';
+	src: url('/fonts/is-400.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Instrument Sans';
+	src: url('/fonts/is-500.woff2') format('woff2');
+	font-weight: 500;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Instrument Sans';
+	src: url('/fonts/is-600.woff2') format('woff2');
+	font-weight: 600;
+	font-display: swap;
+}
+:root {
+	color-scheme: dark;
+	--navy: #0b1633;
+	--blue: #9ebeff; /* links and highlights on navy */
+	--blue-d: #c9d6f0;
+	--orange: #e39a2a; /* marigold, the one accent */
+	--cyan: #9db0d6;
+	--bg: #0b1633;
+	--white: #0e1d44;
+	--line: rgba(238, 243, 255, 0.14);
+	--line-solid: rgba(238, 243, 255, 0.18);
+	--text: #eef3ff;
+	--muted: #9db0d6;
+	--soft: rgba(227, 154, 42, 0.12);
+	--ok: #e39a2a;
+	--ok-bg: rgba(227, 154, 42, 0.12);
+	--r: 6px;
+	--r-sm: 4px;
+	--glass: linear-gradient(
+		160deg,
+		rgba(255, 255, 255, 0.1),
+		rgba(255, 255, 255, 0.025) 50%,
+		rgba(255, 255, 255, 0.06)
+	);
+	--glass-strong: rgba(14, 29, 68, 0.92);
+	--glass-edge: rgba(238, 243, 255, 0.14);
+	--glass-dark: rgba(11, 22, 51, 0.7);
+	--blur: saturate(160%) blur(24px);
+	--shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.5);
+	--shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.55);
+	--hi: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+	--sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+	--knot: #e39a2a;
+	/* The pages built before the port style themselves with these names. */
+	--surface: #0e1d44;
+	--ink: #eef3ff;
+	--a: #9ebeff;
+	--b: #c9d6f0;
+	--c: #f0b75e;
+	--warn: #f08a7a;
+}
+body {
+	background: var(--bg);
+	color: var(--text);
+	font: 400 17px/1.6 var(--sans);
+	font-variant-numeric: tabular-nums;
+}
+/* No more blue and cyan mesh: flat navy, with a slow, faint blue light (tejido.org's ambient). */
+body::before {
+	inset: -30%;
+	background:
+		radial-gradient(38% 32% at 22% 28%, rgba(52, 92, 200, 0.22), transparent 70%),
+		radial-gradient(34% 30% at 78% 62%, rgba(30, 70, 170, 0.2), transparent 70%), var(--bg);
+	animation: drift 38s ease-in-out infinite alternate;
+}
+h1,
+h2,
+h3,
+.x-h2 {
+	font-family: var(--serif);
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	color: var(--text);
+	font-variant-numeric: proportional-nums;
+}
+h1 {
+	letter-spacing: -0.02em;
+}
+a {
+	color: var(--blue);
+}
+:focus-visible {
+	outline: 2px solid #9ebeff;
+	outline-offset: 3px;
+}
+.skip {
+	background: var(--knot);
+	color: #10234f;
+	border-radius: 5px;
+}
+
+/* Glass on navy is dark and translucent, never white. */
+.card,
+.langs,
+dialog {
+	background: var(--glass);
+	border: 0;
+	border-radius: 4px;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.18),
+		inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+		var(--shadow);
+	color: var(--text);
+}
+a.card:hover {
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.24),
+		inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+		var(--shadow);
+}
+dialog {
+	background: var(--glass-strong);
+}
+dialog::backdrop {
+	background: rgba(7, 14, 34, 0.55);
+}
+
+/* Header: a flat full-width bar with a hairline below; navy glass behind it. */
+.top {
+	top: 0;
+	margin: 0;
+	border-radius: 0;
+	border: 0;
+	border-bottom: 1px solid var(--line);
+	background: rgba(11, 22, 51, 0.72);
+	box-shadow: none;
+}
+.top-row {
+	max-width: 1240px;
+}
+.brand img {
+	height: 40px;
+	width: auto;
+}
+.brand .brand-av {
+	display: none;
+}
+@media (max-width: 640px) {
+	.brand .brand-wm {
+		display: none;
+	}
+	.brand .brand-av {
+		display: block;
+		height: 36px;
+	}
+}
+.mainnav a {
+	color: var(--text);
+	font-weight: 400;
+}
+.mainnav a:hover {
+	color: #ffffff;
+}
+.mainnav a.on {
+	color: #ffffff;
+}
+.mainnav a::after,
+.mainnav > a::after {
+	background: var(--knot);
+}
+.dd-btn,
+.menu-btn {
+	color: var(--text);
+	border-radius: 5px;
+}
+.dd-menu,
+.mnav {
+	background: var(--glass-strong);
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	color: var(--text);
+}
+.dd-menu button,
+.dd-menu a,
+.mnav a:not(.btn),
+.mnav-groups a,
+.mnav-langs button {
+	color: var(--text);
+}
+.lang-dd .dd-menu button[aria-pressed='true'],
+.mnav-langs button[aria-pressed='true'],
+.langs button[aria-pressed='true'] {
+	background: rgba(255, 255, 255, 0.14);
+	color: #ffffff;
+}
+.menu-btn span {
+	background: currentColor;
+}
+
+/* Buttons: 5px corners. The primary is marigold liquid glass with dark lettering (5.5:1). */
+.btn {
+	border-radius: 5px;
+	font: 500 16px/22px var(--sans);
+	-webkit-tap-highlight-color: transparent;
+	touch-action: manipulation;
+	transition:
+		transform 0.14s var(--ease),
+		box-shadow 0.14s,
+		filter 0.14s,
+		background-color 0.14s;
+}
+.btn-sm {
+	border-radius: 5px;
+	font-size: 15px;
+}
+.btn-orange {
+	background:
+		linear-gradient(rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 50%),
+		linear-gradient(#f0aa45, #d68a24);
+	color: #10234f;
+	text-shadow: 0 1px 0 rgba(255, 240, 210, 0.5);
+	border: 0;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.42),
+		inset 0 -1px 0 rgba(120, 66, 0, 0.25),
+		0 10px 24px rgba(11, 22, 51, 0.22);
+}
+/* The first site's strong blue becomes the secondary on navy: clear glass. */
+.btn-blue,
+.btn-ghost,
+.btn-ghost-w {
+	background: rgba(22, 48, 107, 0.38);
+	-webkit-backdrop-filter: blur(18px) saturate(1.3);
+	backdrop-filter: blur(18px) saturate(1.3);
+	border: 1px solid rgba(238, 243, 255, 0.18);
+	color: var(--text);
+	box-shadow: none;
+	border-radius: 5px;
+}
+@media (hover: hover) {
+	.btn-orange:hover {
+		filter: brightness(1.06) saturate(1.05);
+		box-shadow:
+			inset 0 1px 0 rgba(255, 255, 255, 0.5),
+			inset 0 -1px 0 rgba(120, 66, 0, 0.25),
+			0 14px 30px rgba(11, 22, 51, 0.28);
+	}
+	.btn-blue:hover,
+	.btn-ghost:hover,
+	.btn-ghost-w:hover {
+		background: rgba(46, 79, 160, 0.42);
+	}
+}
+.btn:active {
+	transform: translateY(1px) scale(0.985);
+}
+.btn-orange:active {
+	filter: brightness(0.94);
+	box-shadow:
+		inset 0 2px 5px rgba(110, 60, 0, 0.38),
+		0 3px 8px rgba(11, 22, 51, 0.18);
+}
+.btn-blue:active,
+.btn-ghost:active,
+.btn-ghost-w:active {
+	background: rgba(22, 48, 107, 0.6);
+}
+.btn[disabled] {
+	opacity: 0.45;
+	filter: none;
+	transform: none;
+}
+
+/* The phone menu button: clear glass on navy, as on tejido.org. */
+.menu-btn {
+	background: transparent;
+	border: 1px solid rgba(238, 243, 255, 0.22);
+	border-radius: 5px;
+	box-shadow: none;
+}
+.menu-btn span {
+	background: var(--text);
+}
+.menu-btn[aria-expanded='true'] {
+	background: rgba(238, 243, 255, 0.08);
+	border-color: rgba(238, 243, 255, 0.4);
+}
+
+/* The first site's form fields carry !important (above); only !important replaces it. */
+textarea,
+input[type='text'],
+select {
+	background: rgba(14, 29, 68, 0.7) !important;
+	border-radius: 5px;
+	box-shadow: none;
+}
+
+/* Inputs and filter chips: hairlines on navy. */
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='number'],
+input[type='date'],
+input[type='url'],
+input[type='tel'],
+.x-search input,
+input[type='search'],
+select,
+textarea {
+	background: rgba(14, 29, 68, 0.7);
+	color: var(--text);
+	border: 1px solid rgba(238, 243, 255, 0.22);
+	border-radius: 5px;
+}
+.x-search input::placeholder {
+	color: var(--muted);
+}
+.fchip {
+	background: transparent;
+	color: var(--text);
+	border: 1px solid rgba(238, 243, 255, 0.22);
+	border-radius: 5px;
+	box-shadow: none;
+}
+.fchip[aria-pressed='true'] {
+	background: rgba(255, 255, 255, 0.14);
+	border-color: rgba(238, 243, 255, 0.4);
+	color: #ffffff;
+}
+.fg-l {
+	color: var(--muted);
+}
+.tchip {
+	border-radius: 4px;
+	background: rgba(201, 214, 240, 0.12);
+	color: #c9d6f0;
+	font-weight: 500;
+}
+.tchip.t-funds {
+	background: rgba(227, 154, 42, 0.14);
+	color: #f0b75e;
+}
+
+/* Hero, tiles and steps of the pages ported from the first site. */
+.hero,
+.x-hero {
+	background: transparent;
+	color: var(--text);
+}
+.hero::after {
+	display: none;
+}
+.x-tagline {
+	font: italic 400 20px/1.3 var(--serif);
+	color: var(--knot);
+}
+.x-tagline span {
+	color: var(--muted);
+}
+.x-hero-lead,
+.x-lead,
+.x-tile-d,
+.x-line,
+.x-place,
+.x-how p {
+	color: var(--muted);
+}
+.x-tile-ic,
+.x-how-ic,
+.x-empty-ic {
+	background: transparent;
+	color: var(--knot);
+	box-shadow: none;
+	border: 0;
+}
+.t-orange .x-tile-ic,
+.t-navy .x-tile-ic {
+	background: transparent;
+	color: var(--knot);
+}
+.x-tile-t {
+	font-family: var(--serif);
+	font-weight: 400;
+	font-size: 24px;
+	color: var(--text);
+}
+.x-more {
+	color: var(--text);
+	border-bottom: 1px solid var(--knot);
+	text-decoration: none;
+}
+.x-org {
+	color: var(--text);
+}
+.x-disc > summary {
+	color: var(--text);
+}
+
+/* Footer: tejido.org's. The wordmark, the verse, the links and socials, the copyright. */
+.foot {
+	position: relative;
+	margin-top: 96px;
+	padding: 96px 0 140px;
+	background: transparent;
+	border-radius: 0;
+	border-top: 1px solid var(--line);
+	color: var(--text);
+}
+.foot p {
+	color: var(--muted);
+}
+.fa-top img {
+	height: clamp(64px, 8vw, 96px);
+	width: auto;
+}
+.fa-links a {
+	color: var(--text);
+}
+.fa-links a:hover {
+	color: var(--knot);
+}
+.langs-dark {
+	background: transparent;
+	border: 1px solid var(--line);
+	border-radius: 5px;
+}
+.langs-dark button {
+	color: var(--muted);
+	border-radius: 4px;
+}
+.foot-social {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 32px;
+}
+.foot-social a {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	padding: 0 16px;
+	border: 1px solid rgba(238, 243, 255, 0.22);
+	border-radius: 5px;
+	color: var(--text);
+	text-decoration: none;
+	font-size: 15px;
+}
+.foot-social a:hover {
+	background: rgba(255, 255, 255, 0.08);
+}
+.foot-social svg {
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+}
+.verse {
+	margin: 64px auto 0;
+	text-align: center;
+	max-width: 36em;
+}
+.verse .vk {
+	display: block;
+	position: relative;
+	width: 72px;
+	height: 1px;
+	margin: 0 auto 24px;
+	background: var(--knot);
+}
+.verse .vk::after {
+	content: '';
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--knot);
+	transform: translate(-50%, -50%);
+}
+.verse blockquote {
+	margin: 0;
+}
+.verse blockquote p {
+	margin: 0;
+	font: italic 400 clamp(22px, 2.4vw, 30px)/1.3 var(--serif);
+	color: var(--text);
+}
+.verse figcaption {
+	margin-top: 10px;
+	font-size: 14px;
+	color: var(--muted);
+}
+.foot .foot-legal {
+	margin-top: 48px;
+	font-size: 13px;
+	color: var(--muted);
+}
+.foot .foot-legal a {
+	color: var(--text);
+	text-decoration: underline;
+	text-decoration-color: var(--knot);
+	text-underline-offset: 3px;
+}
+
+/* Phone tab bar: a navy glass dock. */
+.tabbar {
+	background: rgba(14, 29, 68, 0.86);
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+}
+.tabbar a {
+	color: var(--muted);
+}
+.tabbar a.on {
+	color: #ffffff;
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 5px;
+}
+
+/* The header's language button and menus: hairline 5px buttons, as on tejido.org. */
+.dd-btn {
+	color: var(--text);
+	border-radius: 5px;
+	/* The first site's rule sets the font with !important; this one has to as well. */
+	font: 500 14px var(--sans) !important;
+}
+.lang-dd .dd-btn {
+	background: transparent;
+	border: 1px solid rgba(238, 243, 255, 0.22);
+	box-shadow: none;
+}
+
+/* "How it works": the steps sit on navy glass; the number is the marigold knot. */
+.x-how li {
+	border-radius: 4px;
+	background: var(--glass);
+	border: 0;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.18),
+		inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.x-how h3 {
+	font: 400 22px/1.2 var(--serif);
+}
+.x-how-ic i {
+	background: var(--knot);
+	color: #10234f;
+	font: 600 12px/22px var(--sans);
+}
+.x-tile-ic {
+	border-radius: 4px;
+	margin-left: -10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body::before {
+		animation: none;
+	}
+	.btn:active {
+		transform: none;
+	}
+}

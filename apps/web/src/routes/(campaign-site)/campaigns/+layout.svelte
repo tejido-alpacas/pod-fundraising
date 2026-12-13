@@ -4,7 +4,8 @@
 
 	These pages are built from the design system's components (@tejido/ui); the Campaign Site's
 	frame is the first site's. So the design system's stylesheet is loaded here, and only here,
-	followed by design-system-v1.css, which dresses it in the first site's fonts and colours.
+	followed by design-system-v1.css, which fits it into the Campaign Site's navy frame. The pages
+	take the design system's editorial navy surface.
 
 	They are links in <svelte:head>, not imports, so they leave with the page: the design system's
 	base rules (headings, lists, links) never reach the home, Explore, Give or About pages.
@@ -25,7 +26,7 @@
 </svelte:head>
 
 <!-- A size container, so the components lay out by the width they have, as in the design system. -->
-<div class="ds-v1">{@render children()}</div>
+<div class="ds-v1" data-surface="editorial">{@render children()}</div>
 
 <style>
 	.ds-v1 {
