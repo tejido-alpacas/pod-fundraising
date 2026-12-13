@@ -55,7 +55,10 @@ afterEach(async () => {
 });
 
 // A whole RequestEvent cannot be built outside SvelteKit; these loads use only `locals`.
-const locals = (session: Session | null) => ({ locals: { ctx: { db: test.db, qatom }, session } });
+const config = { OIDC_REDIRECT_URI: 'https://app.tejido.test/auth/callback' };
+const locals = (session: Session | null) => ({
+	locals: { ctx: { db: test.db, config, qatom }, session }
+});
 const home = (session: Session | null) =>
 	pageLoad(locals(session) as unknown as Parameters<typeof pageLoad>[0]);
 const header = (session: Session | null) =>
@@ -131,7 +134,15 @@ describe('the home page', () => {
 					overdueDays: 0,
 					overdue: false
 				}
-			]
+			],
+			// Every milestone of the campaign, as the campaign page shows it; their next one marked.
+			thread: [
+				{ position: 1, status: 'confirmed', overdue: false, next: false },
+				{ position: 2, status: 'in-progress', overdue: false, next: true },
+				{ position: 3, status: 'claimed', overdue: false, next: false }
+			],
+			// The fixtures' photos are not in Tejido's store, so donors are not shown them.
+			photo: null
 		});
 		expectNothingPrivate(sent, contractor);
 	});

@@ -8,7 +8,9 @@ import {
 	listIncompleteEntries,
 	listMilestones
 } from '@tejido/db';
-import { partyMilestones } from '#lib/due.ts';
+import { needsYou, partyMilestones } from '#lib/due.ts';
+import { milestoneThread } from '#lib/home.ts';
+import { latestPublicPhoto } from '#lib/server/home-photo.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -28,10 +30,13 @@ export const load: PageServerLoad = async ({ locals }) => {
 	// Only whether anything has been filed on a milestone leaves here, never the entries.
 	const reportedOn = new Set(entries.map((entry) => entry.milestoneId));
 	const today = new Date().toISOString().slice(0, 10);
+	const mine = partyMilestones(milestones, party.id, reportedOn, today);
+	const next = mine.find((milestone) => needsYou(milestone.step));
 
 	// Shown so the person can tell who they are signed in as, on which campaign, and what is
 	// theirs to do. Never the wallet hostnames, the reporter code, the tokens, or anything
-	// about the other parties.
+	// about the other parties. Of the campaign as a whole, only what its public page already
+	// shows: where each milestone stands, and the latest photo donors can see.
 	return {
 		viewer: 'party' as const,
 		email: session.email,
@@ -45,6 +50,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 		campaign: { title: campaign.title, cadence: campaign.cadence },
 		incompleteReports: incomplete.length,
 		// What is theirs to do is worked out in one place: `#lib/due.ts`.
-		milestones: partyMilestones(milestones, party.id, reportedOn, today)
+		milestones: mine,
+		thread: milestoneThread(milestones, reportedOn, today, next?.id),
+		photo: await latestPublicPhoto(db, locals.ctx.config, entries, milestones)
 	};
 };

@@ -68,6 +68,13 @@
 	--text-muted: #9db0d6;
 	--label: #9ebeff; /* serif italic labels: periwinkle */
 	--icon: #f2f6ff;
+	/* The milestone thread on the home page. */
+	--thread-line: rgba(201, 216, 245, 0.35);
+	--thread-done: #ffffff;
+	--thread-claimed: #a9d4f7;
+	--thread-knot: #12275c;
+	--thread-knot-line: rgba(201, 216, 245, 0.5);
+	--thread-next: #0b1633;
 	--btn-line: rgba(220, 230, 251, 0.6);
 	--glass-blur: blur(18px);
 	--bg-page: transparent;
@@ -157,6 +164,12 @@
 	--text-muted: #33456b; /* 5.3:1 on the palest blue it can sit on */
 	--label: #33456b;
 	--icon: #16306b;
+	--thread-line: rgba(22, 48, 107, 0.3);
+	--thread-done: #16306b;
+	--thread-claimed: #5e9be3;
+	--thread-knot: #ffffff;
+	--thread-knot-line: rgba(22, 48, 107, 0.45);
+	--thread-next: #ffffff;
 	--btn-line: #16306b;
 	--bg-sunken: rgba(255, 255, 255, 0.4);
 	--surface: rgba(255, 255, 255, 0.72); /* frosted white glass */
