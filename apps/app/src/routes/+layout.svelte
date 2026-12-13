@@ -5,12 +5,27 @@
 	// Temporary: keeps pages not yet rebuilt on the design system looking right, and keeps the old
 	// variable names (--bg, --ink, --muted, --line, --a, --b, --c, --warn) as aliases of the new tokens.
 	import '@tejido/ui/legacy.css';
+	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { FieldHeader } from '@tejido/ui';
 	import { BRAND_NAME, LOGO } from '#lib/brand.ts';
+	import { installHaptics } from '#lib/haptics.ts';
+	import { installSky } from '#lib/sky.ts';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
+
+	// The look only: where the background turns from navy to sky (lib/sky.ts), and a short
+	// vibration when a button is pressed, where the phone allows it (lib/haptics.ts).
+	let screen = $state<HTMLElement>();
+	onMount(() => {
+		const stopSky = screen ? installSky(screen) : () => {};
+		const stopHaptics = installHaptics();
+		return () => {
+			stopSky();
+			stopHaptics();
+		};
+	});
 
 	// Only pages this person can use. Someone who is not on a campaign has nothing to file.
 	const links = $derived.by(() => {
@@ -40,7 +55,7 @@
 </svelte:head>
 
 <!-- The root is a size container so components can respond to it as they do in the previews. -->
-<div class="tj-screen">
+<div class="tj-screen" bind:this={screen}>
 	<FieldHeader
 		title={BRAND_NAME}
 		logo={LOGO}
