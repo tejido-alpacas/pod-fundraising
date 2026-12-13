@@ -5,7 +5,7 @@
 // calls it, and the Qatom clients are replaced by one that fails the test if anything touches
 // them. Showing a page must never talk to Qatom.
 import { fixtures } from '@tejido/contracts/fixtures';
-import { parties } from '@tejido/db';
+import { campaigns, parties } from '@tejido/db';
 import { createTestDatabase, type TestDatabase } from '@tejido/db/testing';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -240,6 +240,12 @@ describe('the home page', () => {
 });
 
 describe('the header on every page', () => {
+	it('says when the party’s campaign is a demo, and not when it is real', async () => {
+		expect(await header(sessionFor(contractor))).toMatchObject({ nav: { demo: true } });
+		await test.db.update(campaigns).set({ demo: false });
+		expect(await header(sessionFor(contractor))).toMatchObject({ nav: { demo: false } });
+	});
+
 	it('has nothing for someone who is not signed in', async () => {
 		expect(await header(null)).toEqual({ nav: null });
 	});
@@ -254,7 +260,12 @@ describe('the header on every page', () => {
 	it('shows a party their name and no reports to fix when none is incomplete', async () => {
 		const sent = await header(sessionFor(contractor));
 		expect(sent).toEqual({
-			nav: { email: contractor.email, party: { name: contractor.name, incompleteReports: 0 } }
+			nav: {
+				email: contractor.email,
+				party: { name: contractor.name, incompleteReports: 0 },
+				// The fixture campaign is an example.
+				demo: true
+			}
 		});
 		expectNothingPrivate(sent, contractor);
 	});
@@ -262,7 +273,11 @@ describe('the header on every page', () => {
 	it('counts the incomplete reports of the party looking, and nobody else', async () => {
 		const sent = await header(sessionFor(supplier));
 		expect(sent).toEqual({
-			nav: { email: supplier.email, party: { name: supplier.name, incompleteReports: 1 } }
+			nav: {
+				email: supplier.email,
+				party: { name: supplier.name, incompleteReports: 1 },
+				demo: true
+			}
 		});
 		expectNothingPrivate(sent, supplier);
 		expect(await header(sessionFor(headTeacher))).toMatchObject({

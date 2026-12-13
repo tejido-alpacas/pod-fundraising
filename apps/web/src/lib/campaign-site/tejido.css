@@ -1618,6 +1618,10 @@ a.card:active,
 	color: var(--blue-d);
 	white-space: nowrap;
 }
+.tchip.t-demo {
+	background: #10234f;
+	color: #ffffff;
+}
 .tchip.t-funds {
 	background: rgba(255, 134, 0, 0.14);
 	color: #9a4a00;

@@ -116,6 +116,12 @@ describe('the donor timeline', () => {
 		expect(isHttpError(failure, 404)).toBe(true);
 	});
 
+	it('says whether the campaign is a demo, as it is stored', async () => {
+		expect((await timeline()).campaign.demo).toBe(true);
+		await test.db.update(campaigns).set({ demo: false });
+		expect((await timeline()).campaign.demo).toBe(false);
+	});
+
 	it('shows the campaign header and a line per milestone, in order', async () => {
 		const data = await timeline();
 		expect(data.campaign).toEqual({
@@ -125,6 +131,7 @@ describe('the donor timeline', () => {
 			beneficiary: fixtures.campaign.beneficiary,
 			creatorName: fixtures.campaign.creatorName,
 			status: 'reporting',
+			demo: true,
 			createdAt: fixtures.campaign.createdAt
 		});
 		expect(data.today).toBe(TODAY);

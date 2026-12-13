@@ -55,6 +55,13 @@ export const campaignSchema = z.object({
 	 * (funding.ts). Null until the item has been created: funding then reads "not known".
 	 */
 	donationCommodityId: commodityIdSchema.nullable(),
+	/**
+	 * True for a demo or example campaign: it works like any other, but every page that shows
+	 * it says plainly that it is a demo. The organiser answers this when the campaign is
+	 * created; it is never assumed. Every campaign created before this field existed is a demo
+	 * (the owner, 13 December 2026).
+	 */
+	demo: z.boolean(),
 	createdAt: timestampSchema
 });
 export type Campaign = z.infer<typeof campaignSchema>;

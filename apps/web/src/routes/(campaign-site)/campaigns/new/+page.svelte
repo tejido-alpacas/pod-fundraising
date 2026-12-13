@@ -364,6 +364,36 @@
 						error={errors['project.creatorEmail']}
 					/>
 				</div>
+				{@const demoId = fieldId('project.demo')}
+				<div class="tj-card fields">
+					<fieldset
+						class="choices"
+						aria-describedby="{demoId}-help{errors['project.demo'] ? ` ${demoId}-err` : ''}"
+					>
+						<legend class="tj-label">Is this a demo campaign?</legend>
+						<div class="tj-choices" id={demoId}>
+							<label class="tj-check tj-choice">
+								<input type="radio" name="demo" value={true} bind:group={draft.project.demo} />
+								<span class="tj-check__text">
+									<span>Yes, it is a demo</span>
+									<small>An example, to show how Tejido works or to try it out.</small>
+								</span>
+							</label>
+							<label class="tj-check tj-choice">
+								<input type="radio" name="demo" value={false} bind:group={draft.project.demo} />
+								<span class="tj-check__text">
+									<span>No, it is real</span>
+									<small>A real project, raising real money.</small>
+								</span>
+							</label>
+						</div>
+						<p class="tj-help" id="{demoId}-help">
+							A demo campaign works like any other, but every page that shows it, and the page where
+							people give, says plainly that it is a demo.
+						</p>
+						<FieldError id="{demoId}-err" message={errors['project.demo']} />
+					</fieldset>
+				</div>
 			{:else if step === 'funding'}
 				{@const goalId = fieldId('funding.goal')}
 				<div class="tj-card fields">
@@ -473,6 +503,17 @@
 	}
 	.status:focus {
 		outline: none;
+	}
+	.choices {
+		border: 0;
+		margin: 0;
+		padding: 0;
+		min-width: 0;
+		display: grid;
+		gap: var(--space-2);
+	}
+	.choices legend {
+		margin-bottom: var(--space-2);
 	}
 	.fields {
 		gap: var(--space-4);

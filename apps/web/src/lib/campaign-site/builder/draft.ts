@@ -58,6 +58,8 @@ export interface BuilderDraft {
 		beneficiary: string;
 		creatorName: string;
 		creatorEmail: string;
+		/** Whether this is a demo or example campaign. Null until the organiser answers. */
+		demo: boolean | null;
 	};
 	funding: {
 		/** The goal as typed, in USD-TDN: "12,000" or "12000.50". Empty means no goal. */
@@ -80,7 +82,14 @@ export function isChosenDays(cadence: string): cadence is DaysCadence {
 
 export function emptyDraft(): BuilderDraft {
 	return {
-		project: { title: '', summary: '', beneficiary: '', creatorName: '', creatorEmail: '' },
+		project: {
+			title: '',
+			summary: '',
+			beneficiary: '',
+			creatorName: '',
+			creatorEmail: '',
+			demo: null
+		},
 		funding: { goal: '' },
 		milestones: [],
 		people: [],
@@ -204,7 +213,9 @@ export function reviveDraft(value: unknown): BuilderDraft {
 			summary: text(project['summary']),
 			beneficiary: text(project['beneficiary']),
 			creatorName: text(project['creatorName']),
-			creatorEmail: text(project['creatorEmail'])
+			creatorEmail: text(project['creatorEmail']),
+			// Only a true or false answers it. Anything else, "yes" included, is no answer.
+			demo: typeof project['demo'] === 'boolean' ? project['demo'] : null
 		},
 		funding: { goal: text(record(source['funding'])['goal']) },
 		milestones,

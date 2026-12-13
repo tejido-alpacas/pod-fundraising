@@ -43,6 +43,7 @@ export const load = (async ({ params, locals }) => {
 		campaign: {
 			id: campaign.id,
 			title: campaign.title,
+			demo: campaign.demo,
 			beneficiary: campaign.beneficiary,
 			creatorName: campaign.creatorName,
 			path: `/campaigns/${campaign.id}`

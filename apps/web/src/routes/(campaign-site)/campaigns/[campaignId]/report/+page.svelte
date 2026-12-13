@@ -1,4 +1,5 @@
 <script lang="ts">
+	import DemoNotice from '#lib/campaign-site/DemoNotice.svelte';
 	import { formatAmount } from '@tejido/contracts';
 	import { Banner, EmptyState, Icon, StatusBadge } from '@tejido/ui';
 	import CampaignNav from '#lib/campaign-site/CampaignNav.svelte';
@@ -185,6 +186,10 @@
 <svelte:head><title>Delivery report · {data.campaign.title} · Tejido</title></svelte:head>
 
 <div class="tj-page" style:gap="var(--space-6)">
+	{#if data.campaign.demo}
+		<DemoNotice />
+	{/if}
+
 	<CampaignNav campaignId={data.campaign.id} title={data.campaign.title} current="report" />
 
 	<div class="tj-pagehead">

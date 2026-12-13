@@ -56,6 +56,9 @@ export const campaigns = sqliteTable('campaigns', {
 	// A whole number of Qatom's smallest unit. Null means no goal is set; none is ever assumed.
 	fundingGoal: integer('funding_goal'),
 	donationCommodityId: integer('donation_commodity_id'),
+	// Every row has it set when it is created (campaignSchema requires it). The default only
+	// marks the campaigns that existed before the column did: all of them were demos.
+	demo: integer('demo', { mode: 'boolean' }).notNull().default(true),
 	createdAt: text('created_at').notNull()
 });
 

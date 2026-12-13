@@ -13,6 +13,7 @@ const campaign = {
 	title: 'Rebuild the library wing',
 	beneficiary: 'The pupils',
 	creatorName: 'The association',
+	demo: false,
 	path: '/campaigns/library-wing'
 };
 
@@ -22,12 +23,13 @@ function page(
 		open?: boolean;
 		amounts?: { value: number; shown: string }[] | null;
 		problem?: Problem;
+		demo?: boolean;
 	} = {}
 ): string {
 	const data = {
 		lang,
 		donorEmail: null,
-		campaign,
+		campaign: { ...campaign, demo: options.demo ?? false },
 		open: options.open ?? true,
 		funding: { goal: '12000.00', raised: '30.00', donations: 2 },
 		amounts:
@@ -46,6 +48,14 @@ function page(
 const formTag = (body: string) => /<form[^>]*>/.exec(body)?.[0] ?? null;
 
 describe('the Give page, as drawn', () => {
+	it.each(LANGS)('says before anyone pays that a demo campaign is a demo (%s)', (lang) => {
+		const demo = page(lang, { demo: true });
+		expect(demo).toContain(t(lang, 'give_demo_title'));
+		expect(demo).toContain(t(lang, 'give_demo_body'));
+		expect(demo.indexOf(t(lang, 'give_demo_title'))).toBeLessThan(demo.indexOf('<form'));
+		expect(page(lang)).not.toContain(t(lang, 'give_demo_title'));
+	});
+
 	it('opens Qatom in a new window from a plain form, with no handle back to this page', () => {
 		const tag = formTag(page('en'));
 

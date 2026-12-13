@@ -173,6 +173,7 @@ export const load = (async ({ params, locals }) => {
 		campaign: {
 			id: campaign.id,
 			title: campaign.title,
+			demo: campaign.demo,
 			summary: campaign.summary,
 			beneficiary: campaign.beneficiary,
 			creatorName: campaign.creatorName,

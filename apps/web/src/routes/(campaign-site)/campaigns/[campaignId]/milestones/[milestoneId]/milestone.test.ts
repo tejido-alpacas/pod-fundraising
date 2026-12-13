@@ -113,7 +113,8 @@ describe('the milestone page', () => {
 		expect(data.campaign).toEqual({
 			id: CAMPAIGN,
 			title: 'Rebuild the library wing',
-			creatorName: 'Mangrove Bay Parent-Teacher Association'
+			creatorName: 'Mangrove Bay Parent-Teacher Association',
+			demo: true
 		});
 		expect(data.milestone).toEqual({
 			id: 'm2-walls',

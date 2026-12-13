@@ -140,6 +140,12 @@ const NEW_STRINGS = {
 		'Todos os direitos reservados. As fotos e os vídeos pertencem aos seus autores.'
 	],
 	card_for: ['Para: {who}', 'For: {who}', 'Pour : {who}', 'Para: {who}'],
+	card_demo: [
+		'Campaña de demostración',
+		'Demo campaign',
+		'Campagne de démonstration',
+		'Campanha de demonstração'
+	],
 	card_by: [
 		'Organiza {name}',
 		'Organised by {name}',
@@ -266,6 +272,18 @@ const NEW_STRINGS = {
 		'Goal: {goal} {unit}',
 		'Objectif : {goal} {unit}',
 		'Meta: {goal} {unit}'
+	],
+	give_demo_title: [
+		'Esta es una campaña de demostración',
+		'This is a demo campaign',
+		'Ceci est une campagne de démonstration',
+		'Esta é uma campanha de demonstração'
+	],
+	give_demo_body: [
+		'Es un ejemplo, para mostrar cómo funciona Tejido. No es un proyecto real. Aun así, una donación aquí es un pago real a través de Qatom.',
+		'It is an example, to show how Tejido works. It is not a real project. A gift here is still a real payment through Qatom.',
+		"C'est un exemple, pour montrer comment fonctionne Tejido. Ce n'est pas un vrai projet. Un don ici reste un vrai paiement par Qatom.",
+		'É um exemplo, para mostrar como o Tejido funciona. Não é um projeto real. Mesmo assim, uma doação aqui é um pagamento real pelo Qatom.'
 	],
 	give_closed: [
 		'Esta campaña no está recaudando fondos ahora.',

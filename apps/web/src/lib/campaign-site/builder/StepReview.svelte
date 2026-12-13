@@ -78,6 +78,16 @@
 			<dt>Organiser’s email, kept private</dt>
 			<dd>{shown(draft.project.creatorEmail)}</dd>
 		</div>
+		<div>
+			<dt>Demo or real</dt>
+			<dd>
+				{draft.project.demo === null
+					? 'Not said'
+					: draft.project.demo
+						? 'A demo campaign. Every page that shows it says so.'
+						: 'A real campaign'}
+			</dd>
+		</div>
 	</dl>
 </section>
 

@@ -66,7 +66,9 @@ export function runCampaignRequest(
 			creatorName: 'Tejido automated tests',
 			// The suite's visitor, who signs in on the Campaign Site: only a campaign's organiser can
 			// publish it, and the paid donation test publishes this one (specs/paid-donation.spec.ts).
-			creatorEmail: cfg.donor.email
+			creatorEmail: cfg.donor.email,
+			// A test campaign: every page that shows it says it is a demo.
+			demo: true
 		},
 		funding: { goal: '' },
 		milestones: [

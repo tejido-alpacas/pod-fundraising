@@ -39,7 +39,8 @@ typed it.** The server trims and tidies; the form does not need to.
     "summary": "",
     "beneficiary": "",
     "creatorName": "",
-    "creatorEmail": ""
+    "creatorEmail": "",
+    "demo": null
   },
   "funding": { "goal": "" },
   "milestones": [
@@ -73,13 +74,14 @@ contracts (`packages/contracts`) unless the table says the rule is the checker's
 
 ### `project`: what the campaign is
 
-| Field          | What it is                                       | Required | Limit                    |
-| -------------- | ------------------------------------------------ | -------- | ------------------------ |
-| `title`        | The project's name. Donors see it.               | Yes      | 200                      |
-| `summary`      | A description of the project.                    | No       | 2000                     |
-| `beneficiary`  | Who the project is for, in words.                | No       | 300                      |
-| `creatorName`  | The person or group organising the project.      | Yes      | 200                      |
-| `creatorEmail` | The organiser's email address. Never shown back. | Yes      | Must be an email address |
+| Field          | What it is                                                                                           | Required | Limit                                           |
+| -------------- | ---------------------------------------------------------------------------------------------------- | -------- | ----------------------------------------------- |
+| `title`        | The project's name. Donors see it.                                                                   | Yes      | 200                                             |
+| `summary`      | A description of the project.                                                                        | No       | 2000                                            |
+| `beneficiary`  | Who the project is for, in words.                                                                    | No       | 300                                             |
+| `creatorName`  | The person or group organising the project.                                                          | Yes      | 200                                             |
+| `creatorEmail` | The organiser's email address. Never shown back.                                                     | Yes      | Must be an email address                        |
+| `demo`         | `true` for a demo or example campaign, `false` for a real one. Every page that shows a demo says so. | Yes      | `true` or `false` only; nothing else answers it |
 
 ### `funding`: the goal
 
@@ -210,7 +212,8 @@ Send the request above.
     "summary": "The storm lifted half the roof off Palm Point clinic.",
     "beneficiary": "The families of Palm Point",
     "creatorName": "Palm Point Health Committee",
-    "creatorEmail": "committee@palmpoint.example"
+    "creatorEmail": "committee@palmpoint.example",
+    "demo": false
   },
   "funding": { "goal": "8,500.50" },
   "milestones": [
@@ -368,19 +371,19 @@ Every refusal has the same two parts: `error`, a fixed word the form can test fo
 `fields` is a list of problems. The name on the left says which field; the sentence on the
 right is ready to show to the person as it is.
 
-| Name                                                                                                     | Which field it is                                                         |
-| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `project.title`, `project.summary`, `project.beneficiary`, `project.creatorName`, `project.creatorEmail` | That field of `project`.                                                  |
-| `funding.goal`                                                                                           | The goal.                                                                 |
-| `milestones.<key>.title`, `.description`, `.kind`, `.dueDate`                                            | That field of the milestone you sent with that `key`.                     |
-| `milestones._`                                                                                           | The milestone list as a whole: there are none, or there are more than 20. |
-| `people.<key>.name`, `.title`, `.email`, `.relationship`, `.relationshipReason`                          | That field of the person you sent with that `key`.                        |
-| `people._`                                                                                               | The people list as a whole: there are more than 20.                       |
-| `people.third_party`                                                                                     | Nobody does the work: show it where a contractor or supplier is added.    |
-| `people.confirmer`                                                                                       | Nobody confirms: show it where a confirmer is added.                      |
-| `assign.<milestone key>.owner`                                                                           | The "who does the work" choice of that milestone.                         |
-| `assign.<milestone key>.confirmer`                                                                       | The "who confirms it" choice of that milestone.                           |
-| `schedule.cadence`                                                                                       | How often work is reported.                                               |
+| Name                                                                                                                     | Which field it is                                                         |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| `project.title`, `project.summary`, `project.beneficiary`, `project.creatorName`, `project.creatorEmail`, `project.demo` | That field of `project`.                                                  |
+| `funding.goal`                                                                                                           | The goal.                                                                 |
+| `milestones.<key>.title`, `.description`, `.kind`, `.dueDate`                                                            | That field of the milestone you sent with that `key`.                     |
+| `milestones._`                                                                                                           | The milestone list as a whole: there are none, or there are more than 20. |
+| `people.<key>.name`, `.title`, `.email`, `.relationship`, `.relationshipReason`                                          | That field of the person you sent with that `key`.                        |
+| `people._`                                                                                                               | The people list as a whole: there are more than 20.                       |
+| `people.third_party`                                                                                                     | Nobody does the work: show it where a contractor or supplier is added.    |
+| `people.confirmer`                                                                                                       | Nobody confirms: show it where a confirmer is added.                      |
+| `assign.<milestone key>.owner`                                                                                           | The "who does the work" choice of that milestone.                         |
+| `assign.<milestone key>.confirmer`                                                                                       | The "who confirms it" choice of that milestone.                           |
+| `schedule.cadence`                                                                                                       | How often work is reported.                                               |
 
 `<key>` is always one of the keys from your own request, so the form can find the row by it.
 

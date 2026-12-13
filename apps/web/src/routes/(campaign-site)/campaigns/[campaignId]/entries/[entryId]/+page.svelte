@@ -1,4 +1,5 @@
 <script lang="ts">
+	import DemoNotice from '#lib/campaign-site/DemoNotice.svelte';
 	import { formatAmount } from '@tejido/contracts';
 	import { Banner, EvidenceTile, Icon, STATES, StatusBadge } from '@tejido/ui';
 	import Assurance from '#lib/campaign-site/Assurance.svelte';
@@ -252,6 +253,10 @@
 </svelte:head>
 
 <div class="tj-page">
+	{#if data.campaign.demo}
+		<DemoNotice />
+	{/if}
+
 	<div class="tj-section" style:gap="var(--space-5)">
 		<Crumbs
 			items={[

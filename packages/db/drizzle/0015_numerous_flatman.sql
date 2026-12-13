@@ -1,0 +1,1 @@
+ALTER TABLE `campaigns` ADD `demo` integer DEFAULT true NOT NULL;

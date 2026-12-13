@@ -56,6 +56,7 @@ describe('the home page', () => {
 				beneficiary: fixtures.campaign.beneficiary,
 				creatorName: fixtures.campaign.creatorName,
 				status: fixtures.campaign.status,
+				demo: true,
 				milestones: {
 					total: fixtures.milestones.length,
 					confirmed: fixtures.milestones.filter((milestone) =>
@@ -140,6 +141,7 @@ describe('the home page', () => {
 				[
 					'beneficiary',
 					'creatorName',
+					'demo',
 					'funding',
 					'id',
 					'milestones',

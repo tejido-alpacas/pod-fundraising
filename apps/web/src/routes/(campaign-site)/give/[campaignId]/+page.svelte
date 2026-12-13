@@ -41,6 +41,15 @@
 
 <div class="wrap">
 	<div class="card give">
+		{#if data.campaign.demo}
+			<div class="give-demo" role="note">
+				<Icon name="info" size={18} />
+				<p>
+					<strong>{t(lang, 'give_demo_title')}</strong>
+					{t(lang, 'give_demo_body')}
+				</p>
+			</div>
+		{/if}
 		{#if data.funding.raised !== null && data.funding.donations !== null}
 			<p class="give-total">
 				{#if data.funding.goal !== null}
@@ -120,5 +129,22 @@
 		align-items: flex-start;
 		margin: 0 0 18px;
 		font-weight: 600;
+	}
+	.give-demo {
+		display: flex;
+		gap: 10px;
+		align-items: flex-start;
+		margin: 0 0 18px;
+		padding: 12px 14px;
+		border-radius: 8px;
+		background: #10234f;
+		color: #ffffff;
+	}
+	.give-demo p {
+		margin: 0;
+		line-height: 1.5;
+	}
+	.give-demo strong {
+		display: block;
 	}
 </style>
