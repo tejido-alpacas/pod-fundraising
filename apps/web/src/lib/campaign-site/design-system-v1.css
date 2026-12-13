@@ -82,3 +82,77 @@ body :where(.ds-v1) section {
 	max-width: none;
 	padding-inline: 0;
 }
+
+/*
+	TEMPORARY, until the Campaign Site takes the new look (the next pull request of the rebrand).
+	The design system's tokens.css now holds Tejido's December 2026 look, for the App. These are
+	its previous values, so a campaign's pages look exactly as before in the meantime. Delete this
+	block when the Campaign Site moves to the new look.
+*/
+:root {
+	--bg-sunken: #e9edf1;
+	--overlay: rgba(15, 22, 28, 0.48);
+	--text-muted: #566573;
+	--text-on-accent: #ffffff;
+	--border-strong: #7c8a97;
+	--secondary: #3d4fa3;
+	--secondary-subtle: #eceffa;
+	--funding: #16212b;
+	--state-hover: rgba(22, 33, 43, 0.05);
+	--state-pressed: rgba(22, 33, 43, 0.1);
+	--disabled-bg: #e9edf1;
+	--disabled-text: #7c8792;
+	--disabled-border: #cbd3db;
+	--status-neutral-text: #46535f;
+	--status-neutral-icon: #5c6a77;
+	--status-neutral-bg: #eef1f4;
+	--status-neutral-border: #c5ced7;
+	--status-record-text: #34449a;
+	--status-record-icon: #3d4fa3;
+	--status-record-bg: #eceffa;
+	--status-record-border: #b9c1ea;
+	--status-progress-text: #1f5f8b;
+	--status-progress-icon: #2a6f9e;
+	--status-progress-bg: #e6f0f7;
+	--status-progress-border: #a9c8de;
+	--status-confirmed-text: #0a5f5a;
+	--status-confirmed-icon: #0b6e69;
+	--status-confirmed-bg: #e2f1ef;
+	--status-confirmed-border: #9fcfca;
+	--status-confirmed-solid: #0b6e69;
+	--status-attention-text: #7a4f00;
+	--status-attention-icon: #8a5a00;
+	--status-attention-bg: #fcf2dd;
+	--status-attention-border: #dfbd74;
+	--shadow-2: 0 4px 12px rgba(22, 33, 43, 0.1), 0 16px 32px rgba(22, 33, 43, 0.1);
+	--radius-md: 6px;
+	--layout-page: 72rem;
+}
+.ds-v1 .text-display {
+	font-family: var(--font-serif);
+	font-size: 40px;
+	line-height: 46px;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+}
+.ds-v1 .text-title-1 {
+	font-family: var(--font-serif);
+	font-size: 30px;
+	line-height: 36px;
+	font-weight: 500;
+	letter-spacing: -0.005em;
+}
+.ds-v1 .text-figure {
+	font-family: var(--font-sans);
+	font-size: 28px;
+	line-height: 32px;
+	font-weight: 500;
+}
+.ds-v1 .text-eyebrow {
+	font-family: var(--font-mono);
+	font-style: normal;
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+}
