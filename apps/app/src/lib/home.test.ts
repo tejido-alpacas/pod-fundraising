@@ -1,6 +1,6 @@
-import { fixtureMilestones } from '@tejido/contracts/fixtures';
+import { fixtureMilestones, fixtureParties } from '@tejido/contracts/fixtures';
 import { describe, expect, it } from 'vitest';
-import { greetingFor, milestoneThread } from './home.ts';
+import { confirmersOf, greetingFor, milestoneThread } from './home.ts';
 
 describe('greetingFor', () => {
 	it('says good morning before noon, good afternoon until six, good evening after', () => {
@@ -10,6 +10,20 @@ describe('greetingFor', () => {
 		expect(greetingFor(17)).toBe('Good afternoon');
 		expect(greetingFor(18)).toBe('Good evening');
 		expect(greetingFor(23)).toBe('Good evening');
+	});
+});
+
+describe('confirmersOf', () => {
+	it('names who confirms the party’s own milestones, with what they are, once each', () => {
+		expect(confirmersOf(fixtureMilestones, fixtureParties, 'contractor')).toEqual([
+			{ name: 'Yvonne Campbell', title: 'Head teacher, Mangrove Bay Primary School' }
+		]);
+	});
+
+	it('never names the party itself, and nobody for a party that owes nothing', () => {
+		expect(confirmersOf(fixtureMilestones, fixtureParties, 'head-teacher')).toEqual([]);
+		const own = fixtureMilestones.map((m) => ({ ...m, confirmerPartyId: m.ownerPartyId }));
+		expect(confirmersOf(own, fixtureParties, 'contractor')).toEqual([]);
 	});
 });
 

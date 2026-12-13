@@ -6,10 +6,11 @@ import {
 	getParty,
 	listEntries,
 	listIncompleteEntries,
-	listMilestones
+	listMilestones,
+	listParties
 } from '@tejido/db';
 import { needsYou, partyMilestones } from '#lib/due.ts';
-import { milestoneThread } from '#lib/home.ts';
+import { confirmersOf, milestoneThread } from '#lib/home.ts';
 import { latestPublicPhoto } from '#lib/server/home-photo.ts';
 import type { PageServerLoad } from './$types';
 
@@ -22,10 +23,11 @@ export const load: PageServerLoad = async ({ locals }) => {
 	const campaign = party ? await getCampaign(db, party.campaignId) : undefined;
 	if (!party || !campaign) return { viewer: 'no_party' as const, email: session.email };
 
-	const [milestones, incomplete, entries] = await Promise.all([
+	const [milestones, incomplete, entries, parties] = await Promise.all([
 		listMilestones(db, campaign.id),
 		listIncompleteEntries(db, party.id),
-		listEntries(db, campaign.id)
+		listEntries(db, campaign.id),
+		listParties(db, campaign.id)
 	]);
 	// Only whether anything has been filed on a milestone leaves here, never the entries.
 	const reportedOn = new Set(entries.map((entry) => entry.milestoneId));
@@ -34,9 +36,11 @@ export const load: PageServerLoad = async ({ locals }) => {
 	const next = mine.find((milestone) => needsYou(milestone.step));
 
 	// Shown so the person can tell who they are signed in as, on which campaign, and what is
-	// theirs to do. Never the wallet hostnames, the reporter code, the tokens, or anything
-	// about the other parties. Of the campaign as a whole, only what its public page already
-	// shows: where each milestone stands, and the latest photo donors can see.
+	// theirs to do. Never the wallet hostnames, the reporter code or the tokens. Of the other
+	// parties, only the name and title of whoever confirms this person's own milestones: people
+	// on a campaign see each other's names (the owner, 13 December 2026). Of the campaign as a
+	// whole, only what its public page shows: where each milestone stands, and the latest photo
+	// donors can see.
 	return {
 		viewer: 'party' as const,
 		email: session.email,
@@ -51,6 +55,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 		incompleteReports: incomplete.length,
 		// What is theirs to do is worked out in one place: `#lib/due.ts`.
 		milestones: mine,
+		confirmers: confirmersOf(milestones, parties, party.id),
 		thread: milestoneThread(milestones, reportedOn, today, next?.id),
 		photo: await latestPublicPhoto(db, locals.ctx.config, entries, milestones)
 	};

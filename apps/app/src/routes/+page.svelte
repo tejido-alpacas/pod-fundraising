@@ -119,6 +119,19 @@
 		<div class="app-intro">
 			<p class="text-eyebrow">{greeting}, {party.name}</p>
 			<h1>{campaign.title}</h1>
+			{#if data.confirmers.length > 0}
+				<p class="app-intro__meta">
+					Confirmed by
+					{#each data.confirmers as confirmer, index (confirmer.name)}
+						{index === 0 ? '' : index === data.confirmers.length - 1 ? ' and ' : ', '}<span
+							class="app-intro__who">{confirmer.name}</span
+						>{#if confirmer.title}<span class="app-dot" aria-hidden="true">·</span><span
+								class="tj-vh"
+								>,
+							</span>{confirmer.title}{/if}
+					{/each}
+				</p>
+			{/if}
 		</div>
 		<p class="tj-fieldpage__lede">
 			{#if confirmer}
@@ -305,6 +318,19 @@
 	.app-intro :global(h1),
 	.app-intro .text-eyebrow {
 		margin: 0;
+	}
+	.app-intro__meta {
+		margin: var(--space-1) 0 0;
+		font-size: 13px;
+		line-height: 18px;
+		color: var(--text-muted);
+	}
+	.app-intro__who {
+		color: var(--text-secondary);
+	}
+	.app-dot {
+		margin: 0 0.45em;
+		opacity: 0.5;
 	}
 	.app-photo {
 		margin: 0;
