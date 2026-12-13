@@ -1,6 +1,6 @@
 <script lang="ts">
-	// The design system: tokens, the component stylesheet, then the first site's look (its fonts,
-	// blues, page colour and corners: packages/ui/src/first-site.css). Light only.
+	// The design system: the fonts, the tokens, the component stylesheet, then the App's look
+	// (packages/ui/src/field-app.css: tejido.org's look on the light surface).
 	import '@tejido/ui/styles.css';
 	// Temporary: keeps pages not yet rebuilt on the design system looking right, and keeps the old
 	// variable names (--bg, --ink, --muted, --line, --a, --b, --c, --warn) as aliases of the new tokens.
@@ -30,19 +30,13 @@
 	});
 </script>
 
-<!-- The first site's fonts and icons, as the Campaign Site loads them. The theme colour is the
-     header's white: the App is light only. -->
+<!-- The icons. The fonts are self-hosted (packages/ui/src/fonts.css): no font service is called.
+     The theme colour is the header's navy. -->
 <svelte:head>
 	<link rel="icon" href="/tejido-favicon.svg" type="image/svg+xml" />
 	<link rel="icon" href="/tejido-app-icon-192.png" type="image/png" sizes="192x192" />
 	<link rel="apple-touch-icon" href="/tejido-app-icon-180.png" />
-	<meta name="theme-color" content="#ffffff" />
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-	<link
-		href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Rubik:wght@400;500;600&display=swap"
-		rel="stylesheet"
-	/>
+	<meta name="theme-color" content="#0b1633" />
 </svelte:head>
 
 <!-- The root is a size container so components can respond to it as they do in the previews. -->
@@ -92,7 +86,7 @@
 		color: var(--text-primary);
 		background: var(--surface);
 		border: 1px solid var(--border);
-		border-radius: 6px;
+		border-radius: var(--radius-md);
 		cursor: pointer;
 	}
 </style>
