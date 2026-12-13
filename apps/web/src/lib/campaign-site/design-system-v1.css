@@ -1,50 +1,21 @@
 /*
-	The design system's components (@tejido/ui), dressed in the first Tejido site's look.
+	The design system's components (@tejido/ui) on a campaign's pages, in Tejido's December 2026
+	look: the design system's editorial navy surface (tokens.css, [data-surface='editorial'],
+	set on the pages' root in routes/(campaign-site)/campaigns/+layout.svelte), inside the
+	Campaign Site's navy frame (tejido.css).
 
-	A campaign's pages are built from the design system's components. The Campaign Site's frame
-	is the first site's. This file loads after the design system's stylesheet, on the campaign
-	pages only (see routes/(campaign-site)/campaigns/+layout.svelte), and points the
-	design system's brand tokens at the first site's: its fonts, blues, surfaces and corners.
-
-	The status colours (confirmed, in progress, attention, overdue, flagged) are left as the
-	design system sets them. They carry meaning, and the trust vocabulary depends on them.
+	The status colours come from the design system's editorial surface, where each was checked
+	for contrast on navy. They carry meaning, and the trust vocabulary depends on them.
 */
-:root {
-	/* Type: Rubik for text, Poppins for headings, as on the first site. */
-	--font-sans: Rubik, Roboto, system-ui, sans-serif;
-	--font-serif: Poppins, Rubik, sans-serif;
-
-	/* Surfaces and text. */
-	--bg-page: #f3f7fc;
-	--surface: #ffffff;
-	--surface-2: #f6f9fd;
-	--surface-raised: #ffffff;
-	--text-primary: #0b1322;
-	--text-secondary: #4a5567;
-	--border: #e1e7ef;
-
-	/* The first site's blues for actions, links and focus. */
-	--accent: #0173e6;
-	--accent-hover: #0559b8;
-	--accent-pressed: #04478f;
-	--accent-subtle: #e6f1fd;
-	--link: #0559b8;
-	--focus-ring: #0173e6;
-
-	/* Softer, rounder cards, as on the first site. */
-	--radius-lg: 12px;
-	--radius-xl: 16px;
-	--shadow-1: 0 1px 1px rgba(11, 19, 34, 0.03), 0 10px 30px -8px rgba(11, 40, 90, 0.14);
-}
 
 /*
-	The design system's base rules restyle the whole page. Put back the first site's page: its
-	text, its colours and the light field behind the glass. The frame's own rules do the rest.
+	The design system's base rules restyle the whole page. Keep the frame's: its navy, its text
+	colour and its fonts. The frame's own rules do the rest.
 */
 body {
 	background: var(--bg);
 	color: var(--text);
-	font-family: Rubik, Roboto, system-ui, sans-serif;
+	font-family: var(--sans);
 }
 
 /* Inside a campaign's pages, the components' own sizes and spacing apply. */
@@ -84,75 +55,11 @@ body :where(.ds-v1) section {
 }
 
 /*
-	TEMPORARY, until the Campaign Site takes the new look (the next pull request of the rebrand).
-	The design system's tokens.css now holds Tejido's December 2026 look, for the App. These are
-	its previous values, so a campaign's pages look exactly as before in the meantime. Delete this
-	block when the Campaign Site moves to the new look.
+	Labels: EB Garamond italic in sentence case, never small capitals in a monospace font
+	(tejido.org's .lbl). The monospace stays where it means something: ids, fingerprints, hashes.
 */
-:root {
-	--bg-sunken: #e9edf1;
-	--overlay: rgba(15, 22, 28, 0.48);
-	--text-muted: #566573;
-	--text-on-accent: #ffffff;
-	--border-strong: #7c8a97;
-	--secondary: #3d4fa3;
-	--secondary-subtle: #eceffa;
-	--funding: #16212b;
-	--state-hover: rgba(22, 33, 43, 0.05);
-	--state-pressed: rgba(22, 33, 43, 0.1);
-	--disabled-bg: #e9edf1;
-	--disabled-text: #7c8792;
-	--disabled-border: #cbd3db;
-	--status-neutral-text: #46535f;
-	--status-neutral-icon: #5c6a77;
-	--status-neutral-bg: #eef1f4;
-	--status-neutral-border: #c5ced7;
-	--status-record-text: #34449a;
-	--status-record-icon: #3d4fa3;
-	--status-record-bg: #eceffa;
-	--status-record-border: #b9c1ea;
-	--status-progress-text: #1f5f8b;
-	--status-progress-icon: #2a6f9e;
-	--status-progress-bg: #e6f0f7;
-	--status-progress-border: #a9c8de;
-	--status-confirmed-text: #0a5f5a;
-	--status-confirmed-icon: #0b6e69;
-	--status-confirmed-bg: #e2f1ef;
-	--status-confirmed-border: #9fcfca;
-	--status-confirmed-solid: #0b6e69;
-	--status-attention-text: #7a4f00;
-	--status-attention-icon: #8a5a00;
-	--status-attention-bg: #fcf2dd;
-	--status-attention-border: #dfbd74;
-	--shadow-2: 0 4px 12px rgba(22, 33, 43, 0.1), 0 16px 32px rgba(22, 33, 43, 0.1);
-	--radius-md: 6px;
-	--layout-page: 72rem;
-}
-.ds-v1 .text-display {
-	font-family: var(--font-serif);
-	font-size: 40px;
-	line-height: 46px;
-	font-weight: 500;
-	letter-spacing: -0.01em;
-}
-.ds-v1 .text-title-1 {
-	font-family: var(--font-serif);
-	font-size: 30px;
-	line-height: 36px;
-	font-weight: 500;
-	letter-spacing: -0.005em;
-}
-.ds-v1 .text-figure {
-	font-family: var(--font-sans);
-	font-size: 28px;
-	line-height: 32px;
-	font-weight: 500;
-}
-.ds-v1 .text-eyebrow {
-	font-family: var(--font-mono);
-	font-style: normal;
-	font-size: 12px;
-	line-height: 16px;
-	font-weight: 500;
-	letter-spacing: 0.06em;
+.ds-v1 :is(.text-eyebrow, .tj-entry__kicker, .tj-timeline__date, .tj-fig__k, .tj-outcome__cmp dt) {
+	font: italic 400 16px/22px var(--font-serif);
+	text-transform: none;
+	letter-spacing: 0;
 }
