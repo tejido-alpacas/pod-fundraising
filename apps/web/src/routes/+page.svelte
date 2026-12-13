@@ -1,10 +1,11 @@
 <!--
-	The home page, in the first Tejido site's design: the hero, what you can do here, how it
-	works, and the newest campaigns from our database.
+	The home page, as in the tejido.org rebrand (mockups/png/Main.png): a photo hero, the newest
+	campaigns from our database, and the three steps woven as on tejido.org.
+	Hero photo: the Venezuelan coast from the air, from tejido.org's photo set (Unsplash).
 -->
 <script lang="ts">
 	import CampaignCard from '#lib/campaign-site/CampaignCard.svelte';
-	import HowSteps from '#lib/campaign-site/HowSteps.svelte';
+	import ThreeSteps from '#lib/campaign-site/ThreeSteps.svelte';
 	import Icon from '#lib/campaign-site/Icon.svelte';
 	import { t } from '#lib/campaign-site/i18n/index.ts';
 	import type { PageProps } from './$types';
@@ -21,7 +22,15 @@
 	<meta name="description" content={t(lang, 'x_home_lead')} />
 </svelte:head>
 
-<div class="hero x-hero">
+<div class="hero x-hero x-hero-photo">
+	<img
+		class="x-hero-bg"
+		src="/tejido-org/media/coast-venezuela.jpg"
+		alt=""
+		width="1080"
+		height="1814"
+		fetchpriority="high"
+	/>
 	<div class="wrap">
 		<p class="x-tagline">
 			La red que nos une.{#if lang !== 'es'}
@@ -33,49 +42,14 @@
 			<a class="btn btn-orange x-btn-lg" href="/needs"
 				><Icon name="heart" /><span>{t(lang, 'x_give_now')}</span></a
 			>
-			<a class="btn btn-ghost-w x-btn-lg" href="/explore"
-				><Icon name="search" /><span>{t(lang, 'x_nav_explore')}</span></a
+			<a class="btn btn-ghost-w x-btn-lg" href="/campaigns/new"
+				><Icon name="bolt" /><span>{t(lang, 'tile_start')}</span></a
 			>
 		</div>
 	</div>
 </div>
 
-<section class="x-sec">
-	<div class="wrap">
-		<h2 class="x-h2">{t(lang, 'x_do_title')}</h2>
-		<div class="x-launch">
-			<a class="card x-tile t-blue" href="/explore">
-				<span class="x-tile-ic"><Icon name="search" size={24} /></span>
-				<span class="x-tile-t">{t(lang, 'x_do_find')}</span>
-				<span class="x-tile-d">{t(lang, 'x_do_find_d')}</span>
-			</a>
-			<a class="card x-tile t-orange" href="/needs">
-				<span class="x-tile-ic"><Icon name="heart" size={24} /></span>
-				<span class="x-tile-t">{t(lang, 'nav_needs')}</span>
-				<span class="x-tile-d">{t(lang, 'tile_needs_d')}</span>
-			</a>
-			<a class="card x-tile t-navy" href="/about">
-				<span class="x-tile-ic"><Icon name="proof" size={24} /></span>
-				<span class="x-tile-t">{t(lang, 'x_about_nav')}</span>
-				<span class="x-tile-d">{t(lang, 'tile_about_d')}</span>
-			</a>
-			<a class="card x-tile t-blue" href="/campaigns/new">
-				<span class="x-tile-ic"><Icon name="bolt" size={24} /></span>
-				<span class="x-tile-t">{t(lang, 'tile_start')}</span>
-				<span class="x-tile-d">{t(lang, 'tile_start_d')}</span>
-			</a>
-		</div>
-	</div>
-</section>
-
-<section class="x-sec">
-	<div class="wrap">
-		<h2 class="x-h2">{t(lang, 'x_how_title')}</h2>
-		<HowSteps {lang} />
-	</div>
-</section>
-
-<section class="x-sec x-sec-last" id="campaigns">
+<section class="x-sec" id="campaigns">
 	<div class="wrap">
 		<div class="x-row">
 			<h2 class="x-h2">{t(lang, 'x_explore_title')}</h2>
@@ -97,3 +71,58 @@
 		{/if}
 	</div>
 </section>
+
+<ThreeSteps {lang} />
+
+<style>
+	/* The photo hero: the picture fills the hero and fades into the navy below, as on tejido.org. */
+	.x-hero-photo {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		min-height: min(86vh, 760px);
+		display: flex;
+		align-items: center;
+	}
+	.x-hero-photo::after {
+		content: '';
+		display: block; /* the site hides .hero::after; this one is the photo's shade */
+		position: absolute;
+		inset: 0;
+		height: auto;
+		z-index: -1;
+		background:
+			linear-gradient(
+				90deg,
+				rgba(11, 22, 51, 0.88) 0%,
+				rgba(11, 22, 51, 0.55) 55%,
+				rgba(11, 22, 51, 0.3) 100%
+			),
+			linear-gradient(180deg, rgba(11, 22, 51, 0.35) 0%, rgba(11, 22, 51, 0) 40%, #0b1633 100%);
+	}
+	.x-hero-bg {
+		position: absolute;
+		inset: 0;
+		z-index: -2;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 40%;
+	}
+	.x-hero-photo .wrap {
+		width: 100%;
+	}
+	@media (max-width: 720px) {
+		.x-hero-photo {
+			min-height: 0;
+		}
+		.x-hero-photo::after {
+			background: linear-gradient(
+				180deg,
+				rgba(11, 22, 51, 0.7) 0%,
+				rgba(11, 22, 51, 0.82) 60%,
+				#0b1633 100%
+			);
+		}
+	}
+</style>

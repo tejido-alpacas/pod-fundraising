@@ -100,6 +100,46 @@ const NEW_STRINGS = {
 		'La red que nos une. Notre tissu social.',
 		'La red que nos une. Nosso tecido social.'
 	],
+	// The home page's three steps, woven as on tejido.org. Each says only what tejido.net does
+	// today: giving goes through Qatom's checkout, the people doing the work report it, and the
+	// person named for each milestone confirms it in public.
+	steps_title: [
+		'Tres pasos, con prueba en cada uno.',
+		'Three steps, with proof at each one.',
+		'Trois étapes, avec une preuve à chacune.',
+		'Três passos, com prova em cada um.'
+	],
+	step1_t: ['Tú das', 'You give', 'Vous donnez', 'Você doa'],
+	step1_d: [
+		'A través del pago de Qatom. Recibes un recibo.',
+		"Through Qatom's checkout. You get a receipt.",
+		'Par le paiement de Qatom. Vous recevez un reçu.',
+		'Pelo pagamento da Qatom. Você recebe um recibo.'
+	],
+	step2_t: [
+		'Se informa el trabajo',
+		'The work is reported',
+		'Le travail est rapporté',
+		'O trabalho é relatado'
+	],
+	step2_d: [
+		'Quienes hacen la obra registran su trabajo y reclaman cada hito, con fotos.',
+		'The people doing it log their work and claim each milestone, with photos.',
+		'Celles et ceux qui le font consignent leur travail et déclarent chaque étape, avec des photos.',
+		'Quem faz a obra registra o trabalho e declara cada etapa, com fotos.'
+	],
+	step3_t: [
+		'Alguien lo confirma',
+		'Someone confirms it',
+		"Quelqu'un le confirme",
+		'Alguém confirma'
+	],
+	step3_d: [
+		'La persona nombrada para cada hito lo confirma, en público.',
+		'The person named for each milestone signs it off, in public.',
+		'La personne nommée pour chaque étape la valide, en public.',
+		'A pessoa indicada para cada etapa a confirma, em público.'
+	],
 	// Ecclesiastes 4:12 in public-domain translations. Portuguese shows the English until a
 	// public-domain Portuguese text is chosen.
 	foot_verse: [
