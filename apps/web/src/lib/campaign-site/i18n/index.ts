@@ -172,7 +172,6 @@ const NEW_STRINGS = {
 		'Tejido sur Instagram, @tejido_org',
 		'Tejido no Instagram, @tejido_org'
 	],
-	foot_payments: ['Pagos con', 'Payments powered by', 'Paiements par', 'Pagamentos com'],
 	foot_rights: [
 		'Todos los derechos reservados. Las fotos y los videos pertenecen a sus autores.',
 		'All rights reserved. Photos and video remain the property of their creators.',
@@ -518,6 +517,20 @@ const NEW_STRINGS = {
 		'Visit tejido.org',
 		'Visitez tejido.org',
 		'Visite tejido.org'
+	],
+	// The footer's columns, as on tejido.org (handoff v7).
+	foot_contact: ['Contacto', 'Contact', 'Contact', 'Contato'],
+	foot_place: ['Toronto, Canadá', 'Toronto, Canada', 'Toronto, Canada', 'Toronto, Canadá'],
+	/*
+		tejido.org's legal line, copied word for word from its Spanish and English. It has no
+		French or Portuguese, so those two show the English, marked as English (see the root
+		layout). A translation needs the owner's approval: it is legal wording.
+	*/
+	foot_legal: [
+		'Tejido es una empresa social en construcción en Toronto, Canadá, y es apartidista. No es una organización benéfica registrada: los aportes son regalos personales y no son deducibles de impuestos, salvo cuando una campaña la lleva una organización benéfica registrada que emite su propio recibo oficial. Los pagos los liquida Qatom a través de Stripe; los bancos aliados de Qatom son Royal Bank of Canada y Bank of America. Este sitio no es asesoría legal ni tributaria.',
+		'Tejido is being built as a social enterprise in Toronto, Canada, and is nonpartisan. It is not a registered charity: gifts are personal gifts and are not tax-deductible, unless a campaign is run by a registered charity that issues its own official receipt. Payments are settled by Qatom through Stripe; Qatom’s partner banks are Royal Bank of Canada and Bank of America. This site is not legal or tax advice.',
+		'Tejido is being built as a social enterprise in Toronto, Canada, and is nonpartisan. It is not a registered charity: gifts are personal gifts and are not tax-deductible, unless a campaign is run by a registered charity that issues its own official receipt. Payments are settled by Qatom through Stripe; Qatom’s partner banks are Royal Bank of Canada and Bank of America. This site is not legal or tax advice.',
+		'Tejido is being built as a social enterprise in Toronto, Canada, and is nonpartisan. It is not a registered charity: gifts are personal gifts and are not tax-deductible, unless a campaign is run by a registered charity that issues its own official receipt. Payments are settled by Qatom through Stripe; Qatom’s partner banks are Royal Bank of Canada and Bank of America. This site is not legal or tax advice.'
 	],
 	nav_opens_org: [
 		'(abre tejido.org)',

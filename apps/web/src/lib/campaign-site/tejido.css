@@ -3056,3 +3056,60 @@ body::after {
 		radial-gradient(70% 55% at 92% -8%, rgba(90, 130, 235, 0.085), transparent 70%),
 		radial-gradient(55% 45% at -6% 108%, rgba(70, 110, 220, 0.06), transparent 70%);
 }
+
+/* The footer's four columns and its legal line, as on tejido.org (handoff v7). */
+.fa-cols {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 32px;
+	padding-top: 32px;
+	border-top: 1px solid var(--line);
+}
+.fa-cols h2 {
+	margin: 0 0 14px;
+	font: italic 400 18px/1.2 var(--serif);
+	color: var(--muted);
+}
+.fa-cols a,
+.fa-cols .fa-addr {
+	display: block;
+	padding: 6px 0;
+	font-size: 16px;
+	color: var(--text);
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+.fa-cols .fa-addr {
+	color: var(--muted);
+}
+.fa-cols a:hover {
+	color: var(--knot);
+}
+@media (max-width: 900px) {
+	.fa-cols {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 480px) {
+	.fa-cols {
+		grid-template-columns: 1fr;
+	}
+}
+.foot .foot-legal {
+	margin: 40px 0 0;
+	max-width: 90ch;
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--muted);
+}
+.foot .foot-legal a {
+	color: var(--text);
+	text-decoration: underline;
+	text-decoration-color: var(--knot);
+	text-underline-offset: 3px;
+}
+.foot .foot-copy {
+	margin: 14px 0 0;
+	font-size: 13px;
+	color: var(--muted);
+}
