@@ -75,7 +75,11 @@
 <ThreeSteps {lang} />
 
 <style>
-	/* The photo hero: the picture fills the hero and fades into the navy below, as on tejido.org. */
+	/*
+		The photo hero: the picture fills the hero and fades into the navy below, as on tejido.org.
+		The picture and its shade both fade out at the bottom (a mask), so the page's own lit navy
+		shows through and there is no line where the hero ends.
+	*/
 	.x-hero-photo {
 		position: relative;
 		isolation: isolate;
@@ -99,6 +103,15 @@
 				rgba(11, 22, 51, 0.3) 100%
 			),
 			linear-gradient(180deg, rgba(11, 22, 51, 0.35) 0%, rgba(11, 22, 51, 0) 40%, #0b1633 100%);
+	}
+	.x-hero-photo::after {
+		-webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+		mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+	}
+	/* The picture starts fading earlier than its shade, so it never shows through brighter. */
+	.x-hero-bg {
+		-webkit-mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 92%);
+		mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 92%);
 	}
 	.x-hero-bg {
 		position: absolute;
