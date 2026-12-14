@@ -8,6 +8,7 @@
 	drawn in that new window with its notice and a line saying the window can be closed.
 -->
 <script lang="ts">
+	import PageMeta from '#lib/campaign-site/PageMeta.svelte';
 	import Icon from '#lib/campaign-site/Icon.svelte';
 	import { t } from '#lib/campaign-site/i18n/index.ts';
 	import type { PageProps } from './$types';
@@ -29,10 +30,11 @@
 	);
 </script>
 
-<svelte:head>
-	<title>{t(lang, 'give_title', { title: data.campaign.title })} · tejido</title>
-	<meta name="description" content={t(lang, 'give_lead')} />
-</svelte:head>
+<PageMeta
+	title="{t(lang, 'give_title', { title: data.campaign.title })} · tejido"
+	description={t(lang, 'give_lead')}
+	label={data.campaign.demo ? t(lang, 'card_demo') : undefined}
+/>
 
 <div class="wrap x-head">
 	<h1>{t(lang, 'give_title', { title: data.campaign.title })}</h1>

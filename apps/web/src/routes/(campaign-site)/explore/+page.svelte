@@ -3,6 +3,7 @@
 	The list comes from our database; searching and filtering happen here, in the browser.
 -->
 <script lang="ts">
+	import PageMeta from '#lib/campaign-site/PageMeta.svelte';
 	import type { CampaignStatus } from '@tejido/contracts';
 	import { SvelteSet } from 'svelte/reactivity';
 	import CampaignCard from '#lib/campaign-site/CampaignCard.svelte';
@@ -47,10 +48,7 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{t(lang, 'x_nav_explore')} · tejido</title>
-	<meta name="description" content={t(lang, 'explore_lead')} />
-</svelte:head>
+<PageMeta title="{t(lang, 'x_nav_explore')} · tejido" description={t(lang, 'explore_lead')} />
 
 <div class="wrap x-head">
 	<h1>{t(lang, 'x_nav_explore')}</h1>

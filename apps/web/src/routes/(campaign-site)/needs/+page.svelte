@@ -1,5 +1,6 @@
 <!-- Give, in the first site's design: the campaigns raising money now, then other ways to help. -->
 <script lang="ts">
+	import PageMeta from '#lib/campaign-site/PageMeta.svelte';
 	import CampaignCard from '#lib/campaign-site/CampaignCard.svelte';
 	import Icon from '#lib/campaign-site/Icon.svelte';
 	import { t } from '#lib/campaign-site/i18n/index.ts';
@@ -9,10 +10,7 @@
 	const lang = $derived(data.lang);
 </script>
 
-<svelte:head>
-	<title>{t(lang, 'nav_needs')} · tejido</title>
-	<meta name="description" content={t(lang, 'needs_lead')} />
-</svelte:head>
+<PageMeta title="{t(lang, 'nav_needs')} · tejido" description={t(lang, 'needs_lead')} />
 
 <div class="wrap x-head">
 	<h1>{t(lang, 'x_give_h1')}</h1>

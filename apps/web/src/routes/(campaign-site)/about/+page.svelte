@@ -1,5 +1,6 @@
 <!-- How Tejido works, ported from the first site's About page with its questions and answers. -->
 <script lang="ts">
+	import PageMeta from '#lib/campaign-site/PageMeta.svelte';
 	import HowSteps from '#lib/campaign-site/HowSteps.svelte';
 	import { t, type StringKey } from '#lib/campaign-site/i18n/index.ts';
 	import type { PageProps } from './$types';
@@ -17,10 +18,7 @@
 	];
 </script>
 
-<svelte:head>
-	<title>{t(lang, 'x_about_h1')} · tejido</title>
-	<meta name="description" content={t(lang, 'x_about_lead')} />
-</svelte:head>
+<PageMeta title="{t(lang, 'x_about_h1')} · tejido" description={t(lang, 'x_about_lead')} />
 
 <div class="wrap x-head">
 	<h1>{t(lang, 'x_about_h1')}</h1>
