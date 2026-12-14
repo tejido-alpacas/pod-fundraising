@@ -45,7 +45,7 @@
 	});
 </script>
 
-<section class="tj-steps" aria-labelledby="steps-title">
+<section class="tj-steps" id="steps" aria-labelledby="steps-title">
 	<div class="wrap">
 		<h2 id="steps-title">{t(lang, 'steps_title')}</h2>
 		<div

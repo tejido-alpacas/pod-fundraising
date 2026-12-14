@@ -19,7 +19,7 @@ export const AT = { es: 0, en: 1, fr: 2, pt: 3 } as const;
 export const LANG_NAMES: Row = ['Español', 'English', 'Français', 'Português'];
 
 export const FRAME = {
-	/** The name of the header's links on a desktop, and of the tab bar on a phone. */
+	/** The name of the header's categories on a desktop, and of the tab bar on a phone. */
 	mainNavigation: [
 		'Navegación principal',
 		'Main navigation',
@@ -29,6 +29,16 @@ export const FRAME = {
 	explore: ['Explorar', 'Explore', 'Explorer', 'Explorar'],
 	openNeeds: ['Necesidades abiertas', 'Open needs', 'Besoins ouverts', 'Necessidades abertas'],
 	howItWorks: ['Cómo funciona', 'How it works', 'Comment ça marche', 'Como funciona'],
+	/** The header's three categories on a desktop (tejido.org's top bar), and its phone menu's. */
+	campaigns: ['Campañas', 'Campaigns', 'Campagnes', 'Campanhas'],
+	aboutTejido: ['Sobre Tejido', 'About Tejido', 'À propos de Tejido', 'Sobre o Tejido'],
+	/** The link to the How it works page inside its category. */
+	howTejidoWorks: [
+		'Cómo funciona Tejido',
+		'How Tejido works',
+		'Comment fonctionne Tejido',
+		'Como o Tejido funciona'
+	],
 	tabHome: ['Inicio', 'Home', 'Accueil', 'Início'],
 	tabGive: ['Dar', 'Give', 'Donner', 'Doar'],
 	tabAbout: ['Info', 'About', 'Infos', 'Sobre'],

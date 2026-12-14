@@ -9,6 +9,7 @@
  */
 import type { Page } from '@playwright/test';
 import { expect, test } from '../lib/harness.ts';
+import { openAccordion, openCategory } from '../lib/site-header.ts';
 import {
 	AT,
 	FRAME,
@@ -24,7 +25,7 @@ import {
 // A press or a typed word waits fifteen seconds for its target, not the whole test's two minutes.
 test.use({ storageState: { cookies: [], origins: [] }, actionTimeout: 15_000 });
 
-/** The phone-sized project has the tab bar and the menu; the desktop-sized one has the header's links. */
+/** The phone-sized project has the tab bar and the menu; the desktop-sized one has the header's categories. */
 const onPhone = (project: string) => project === 'phone';
 
 /**
@@ -67,22 +68,31 @@ test('the header, the tab bar and the footer name the pages in each language', a
 				'false'
 			);
 		} else {
-			// The header: its links, the language menu's button, "Sign in" and "Give now".
+			// The header: its three categories, the language menu's button, "Sign in" and "Give now".
 			const header = page.getByRole('banner');
+			await expect(pages.getByRole('button')).toHaveText(
+				[FRAME.campaigns, FRAME.howItWorks, FRAME.aboutTejido].map((row) => whole(say(row)))
+			);
+			// The Campaigns panel leads to Explore and Open needs.
+			await openCategory(page, whole(say(FRAME.campaigns)));
 			for (const [row, path] of [
 				[FRAME.explore, '/explore'],
-				[FRAME.openNeeds, '/needs'],
-				[FRAME.howItWorks, '/about']
+				[FRAME.openNeeds, '/needs']
 			] as const) {
 				await expect(pages.getByRole('link', { name: whole(say(row)) })).toHaveAttribute(
 					'href',
 					path
 				);
 			}
-			await expect(pages.getByRole('link', { name: whole(say(FRAME.howItWorks)) })).toHaveAttribute(
-				'aria-current',
-				'page'
-			);
+			// How it works holds this page, and marks it.
+			await openCategory(page, whole(say(FRAME.howItWorks)));
+			const here = pages.getByRole('link', { name: whole(say(FRAME.howTejidoWorks)) });
+			await expect(here).toHaveAttribute('href', '/about');
+			await expect(here).toHaveAttribute('aria-current', 'page');
+			await page.keyboard.press('Escape');
+			await expect(
+				pages.getByRole('link', { name: whole(say(FRAME.howTejidoWorks)) })
+			).toBeHidden();
 			await expect(
 				header.getByRole('button', {
 					name: `${say(FRAME.language)}: ${say(LANG_NAMES)}`,
@@ -187,16 +197,21 @@ test('the pages are reached from the header, or from the tab bar and the menu on
 
 	if (!onPhone(testInfo.project.name)) {
 		await page.goto(`${cfg.siteUrl}/`);
-		for (const [name, path, title] of [
-			['Explore', '/explore', 'Explore'],
-			['Open needs', '/needs', 'Give'],
-			['How it works', '/about', 'How Tejido works']
+		for (const [category, name, path, title] of [
+			['Campaigns', 'Explore', '/explore', 'Explore'],
+			['Campaigns', 'Open needs', '/needs', 'Give'],
+			['How it works', 'How Tejido works', '/about', 'How Tejido works']
 		] as const) {
+			await openCategory(page, category);
 			const link = pages.getByRole('link', { name, exact: true });
 			await link.click();
 			await expect(page).toHaveURL(`${cfg.siteUrl}${path}`);
 			await expect(heading).toHaveText(title);
+			// Opening a page closes the panel. Opened again, it marks the page.
+			await expect(link).toBeHidden();
+			await openCategory(page, category);
 			await expect(link).toHaveAttribute('aria-current', 'page');
+			await page.keyboard.press('Escape');
 		}
 		const header = page.getByRole('banner');
 		await header.getByRole('link', { name: 'Give now', exact: true }).click();
@@ -227,20 +242,25 @@ test('the pages are reached from the header, or from the tab bar and the menu on
 	await page.goto(`${cfg.siteUrl}/campaigns/${cfg.campaignId}`);
 	await expect(tab('Home')).toHaveAttribute('aria-current', 'page');
 
-	// The menu: the same three pages as the header has on a desktop, and the sign-in.
+	// The menu: the header's three categories as accordions, and the sign-in. The one holding
+	// this page, Campaigns, starts open.
 	await page.goto(`${cfg.siteUrl}/explore`);
 	await openMenu(page);
 	const menu = page.getByRole('navigation', { name: 'Menu', exact: true });
 	for (const [name, path] of [
 		['Explore', '/explore'],
-		['Open needs', '/needs'],
-		['How it works', '/about']
+		['Open needs', '/needs']
 	] as const) {
 		await expect(menu.getByRole('link', { name, exact: true })).toHaveAttribute('href', path);
 	}
 	await expect(menu.getByRole('link', { name: 'Explore', exact: true })).toHaveAttribute(
 		'aria-current',
 		'page'
+	);
+	await openAccordion(page, 'How it works');
+	await expect(menu.getByRole('link', { name: 'How Tejido works', exact: true })).toHaveAttribute(
+		'href',
+		'/about'
 	);
 	await expect(menu.getByRole('link', { name: 'Sign in', exact: true })).toBeVisible();
 
@@ -250,7 +270,8 @@ test('the pages are reached from the header, or from the tab bar and the menu on
 	await expect(button).toHaveAttribute('aria-expanded', 'false');
 	await expect(menu).toBeHidden();
 	await openMenu(page);
-	await menu.getByRole('link', { name: 'How it works', exact: true }).click();
+	await openAccordion(page, 'How it works');
+	await menu.getByRole('link', { name: 'How Tejido works', exact: true }).click();
 	await expect(page).toHaveURL(`${cfg.siteUrl}/about`);
 	await expect(heading).toHaveText('How Tejido works');
 	await expect(button).toHaveAttribute('aria-expanded', 'false');
