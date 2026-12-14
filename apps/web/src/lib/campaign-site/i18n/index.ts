@@ -441,6 +441,89 @@ const NEW_STRINGS = {
 		'See it on Explore',
 		'La voir dans Explorer',
 		'Ver em Explorar'
+	],
+
+	// The header's categories and their panels (tejido.org's top bar, handoff v7). The
+	// tejido.org wording is copied from tejido.org's Spanish and English; French and Portuguese
+	// are new translations.
+	nav_cat_campaigns: ['Campañas', 'Campaigns', 'Campagnes', 'Campanhas'],
+	nav_cat_tejido: ['Sobre Tejido', 'About Tejido', 'À propos de Tejido', 'Sobre o Tejido'],
+	nav_campaigns_d: [
+		'Mira cada campaña y lo que aún necesita.',
+		'See every campaign and what it still needs.',
+		'Voyez chaque campagne et ce dont elle a encore besoin.',
+		'Veja cada campanha e o que ela ainda precisa.'
+	],
+	nav_how_d: [
+		'Tres pasos, con pruebas que cualquiera puede verificar.',
+		'Three steps, with proof anyone can verify.',
+		'Trois étapes, avec des preuves que chacun peut vérifier.',
+		'Três passos, com provas que qualquer pessoa pode verificar.'
+	],
+	nav_tejido_d: [
+		'Tejido une a las diásporas con sus comunidades, con pruebas en cada paso.',
+		'Tejido connects diasporas with their communities, with proof at every step.',
+		'Tejido relie les diasporas à leurs communautés, avec une preuve à chaque étape.',
+		'O Tejido conecta as diásporas às suas comunidades, com provas em cada passo.'
+	],
+	nav_g_help: ['Formas de ayudar', 'Ways to help', 'Façons d’aider', 'Formas de ajudar'],
+	nav_g_basics: ['Lo básico', 'The basics', 'L’essentiel', 'O básico'],
+	nav_g_tejido: ['Tejido', 'Tejido', 'Tejido', 'Tejido'],
+	nav_g_org: ['tejido.org', 'tejido.org', 'tejido.org', 'tejido.org'],
+	nav_g_safe: ['Garantías', 'Safeguards', 'Garanties', 'Garantias'],
+	nav_three_steps: ['Los tres pasos', 'The three steps', 'Les trois étapes', 'Os três passos'],
+	nav_money: ['Dinero', 'Money', 'Argent', 'Dinheiro'],
+	nav_trust: [
+		'Confianza y seguridad',
+		'Trust and safety',
+		'Confiance et sécurité',
+		'Confiança e segurança'
+	],
+	nav_privacy: ['Privacidad', 'Privacy', 'Confidentialité', 'Privacidade'],
+	nav_terms: ['Términos', 'Terms', 'Conditions', 'Termos'],
+	nav_why: [
+		'Por qué nace Tejido',
+		'Why Tejido began',
+		'Pourquoi Tejido est né',
+		'Por que o Tejido nasceu'
+	],
+	nav_roadmap: [
+		'Hoja de ruta y gobernanza',
+		'Roadmap and governance',
+		'Feuille de route et gouvernance',
+		'Roteiro e governança'
+	],
+	nav_partner: ['Alíate con nosotros', 'Partner with us', 'Devenez partenaire', 'Seja parceiro'],
+	nav_contact: ['Contacto', 'Contact', 'Contact', 'Contato'],
+	nav_own: [
+		'Tu propia campaña',
+		'Your own campaign',
+		'Votre propre campagne',
+		'Sua própria campanha'
+	],
+	nav_own_d: [
+		'Nombra el trabajo, quién lo hace y quién confirma cada paso.',
+		'Name the work, who does it, and who confirms each step.',
+		'Nommez le travail, qui le fait et qui confirme chaque étape.',
+		'Diga qual é o trabalho, quem o faz e quem confirma cada passo.'
+	],
+	nav_org_d: [
+		'La casa de Tejido: la idea, las noticias y los hallazgos.',
+		'Tejido’s home: the idea, the news and the findings.',
+		'La maison de Tejido : l’idée, les nouvelles et les résultats.',
+		'A casa do Tejido: a ideia, as notícias e as descobertas.'
+	],
+	nav_visit_org: [
+		'Visita tejido.org',
+		'Visit tejido.org',
+		'Visitez tejido.org',
+		'Visite tejido.org'
+	],
+	nav_opens_org: [
+		'(abre tejido.org)',
+		'(opens tejido.org)',
+		'(ouvre tejido.org)',
+		'(abre tejido.org)'
 	]
 } as const satisfies Record<string, Row>;
 

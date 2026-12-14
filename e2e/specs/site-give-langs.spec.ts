@@ -73,7 +73,8 @@ async function expectGivePageIn(page: Page, lang: Lang, id: string, title: strin
 	await expect(
 		page
 			.getByRole('navigation', { name: whole(say(FRAME.mainNavigation)) })
-			.getByRole('link', { name: whole(say(FRAME.explore)) })
+			// On a desktop the link waits in the Campaigns panel, closed.
+			.getByRole('link', { name: whole(say(FRAME.explore)), includeHidden: true })
 	).toHaveAttribute('href', '/explore');
 	await expect(page.getByRole('contentinfo')).toContainText(within(say(FRAME.footerLine)));
 

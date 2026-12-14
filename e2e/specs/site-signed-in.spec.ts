@@ -2,7 +2,8 @@
  * The Campaign Site as the visitor who signed in there (site-sign-in.spec.ts), on a phone-sized
  * and a desktop-sized screen:
  *
- * - the "Start a campaign" button: in the header bar or in its menu, by width and language;
+ * - the "Start a campaign" link: in the header's Campaigns panel on a desktop, and in the
+ *   Campaigns accordion of its menu on a phone, in each language;
  * - the campaign builder, every step, forwards and then Back through every step again;
  * - signing out.
  *
@@ -23,12 +24,12 @@ import {
 	HEADER_WORDS,
 	LANGS,
 	menu,
-	menuButton,
+	openAccordion,
+	openCategory,
 	openIn,
 	openMenu,
-	startInBar,
 	startInMenu,
-	type Lang
+	startInPanel
 } from '../lib/site-header.ts';
 import {
 	GIVE,
@@ -50,11 +51,6 @@ const SCREENS = [
 	{ name: 'phone', use: PHONE },
 	{ name: 'desktop', use: DESKTOP }
 ] as const;
-
-/** The languages whose words leave the header bar no room for the button, at any width. */
-const MENU_ONLY: readonly Lang[] = ['fr'];
-/** The width from which the bar has room for it, in the other languages. */
-const BAR_FROM = 1200;
 
 // ---------------------------------------------------------------------------
 // The builder's answers
@@ -314,9 +310,7 @@ for (const screen of SCREENS) {
 		const wide = screen.name === 'desktop';
 
 		for (const lang of LANGS) {
-			const inBar = wide && !MENU_ONLY.includes(lang);
-
-			test(`“Start a campaign” is in the header’s ${inBar ? 'bar' : 'menu'}, in ${lang}`, async ({
+			test(`“Start a campaign” is in the header’s Campaigns ${wide ? 'panel' : 'menu'}, in ${lang}`, async ({
 				page,
 				cfg,
 				waypoint
@@ -324,21 +318,21 @@ for (const screen of SCREENS) {
 				const words = HEADER_WORDS[lang];
 				await openIn(page, cfg, lang, '/about');
 
-				if (inBar) {
-					// The bar has room: the button is in it, and the bar needs no menu.
-					await expect(startInBar(page)).toBeVisible();
-					await expect(startInBar(page)).toHaveText(words.start);
-					await expect(menuButton(page, lang)).toBeHidden();
+				if (wide) {
+					// The bar has Sign out, and the Campaigns panel offers the builder.
 					await expect(
 						page
 							.getByRole('banner')
 							.getByRole('button', { name: words.signOut, exact: true })
 							.filter({ visible: true })
 					).toHaveCount(1);
+					await openCategory(page, words.campaigns);
+					await expect(startInPanel(page)).toBeVisible();
+					await expect(startInPanel(page)).toHaveText(words.start);
 				} else {
-					// No room in the bar: the button is in the menu, and the menu is in reach.
-					await expect(startInBar(page)).toBeHidden();
+					// On a phone it is in the menu's Campaigns accordion, under who is signed in.
 					await openMenu(page, lang);
+					await openAccordion(page, words.campaigns);
 					await expect(startInMenu(page)).toBeVisible();
 					await expect(startInMenu(page)).toHaveText(words.start);
 					await expect(menu(page).getByText(`${words.signedInAs}${cfg.donor.email}`)).toBeVisible();
@@ -346,40 +340,9 @@ for (const screen of SCREENS) {
 				await waypoint(page, `${screen.name}-start-a-campaign-${lang}`);
 
 				// Either way it leads to the builder.
-				await (inBar ? startInBar(page) : startInMenu(page)).click();
+				await (wide ? startInPanel(page) : startInMenu(page)).click();
 				await expect(page).toHaveURL(`${cfg.siteUrl}${BUILDER_PATH}`);
 				await expect(page.getByRole('heading', { level: 1 })).toHaveText('What is the project?');
-			});
-		}
-
-		if (wide) {
-			test(`“Start a campaign” moves from the menu to the bar at ${String(BAR_FROM)} pixels wide`, async ({
-				page,
-				cfg,
-				waypoint
-			}) => {
-				const height = screen.use.viewport.height;
-				await openIn(page, cfg, 'en', '/about');
-
-				await page.setViewportSize({ width: BAR_FROM - 1, height });
-				await expect(startInBar(page)).toBeHidden();
-				await openMenu(page, 'en');
-				await expect(startInMenu(page)).toBeVisible();
-				await waypoint(page, `${screen.name}-one-pixel-narrower-in-the-menu`);
-
-				await page.setViewportSize({ width: BAR_FROM, height });
-				await expect(startInBar(page)).toBeVisible();
-				await expect(menuButton(page, 'en')).toBeHidden();
-				await waypoint(page, `${screen.name}-at-the-width-in-the-bar`);
-
-				// In French the bar has no room at this width or any wider one.
-				await page.setViewportSize({ width: 1920, height });
-				await expect(startInBar(page)).toBeVisible();
-				await openIn(page, cfg, 'fr', '/about');
-				await expect(startInBar(page)).toBeHidden();
-				await openMenu(page, 'fr');
-				await expect(startInMenu(page)).toBeVisible();
-				await waypoint(page, `${screen.name}-widest-french-in-the-menu`);
 			});
 		}
 

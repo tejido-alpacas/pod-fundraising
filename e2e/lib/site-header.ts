@@ -1,7 +1,8 @@
 /**
  * The Campaign Site's header, for the specs that check what a signed-in visitor and a
- * signed-out one see in it: its words in the four languages, its menu, and the two places the
- * "Start a campaign" button can be.
+ * signed-out one see in it: its words in the four languages, its menu, its categories, and the
+ * two places the "Start a campaign" link is: the Campaigns panel on a desktop, the Campaigns
+ * accordion in the menu on a phone.
  *
  * The words are written out here, not read from the site's code, so a header that shows the
  * wrong language fails.
@@ -14,10 +15,18 @@ export const LANGS: Lang[] = ['es', 'en', 'fr', 'pt'];
 
 export const HEADER_WORDS: Record<
 	Lang,
-	{ menu: string; signIn: string; signOut: string; start: string; signedInAs: string }
+	{
+		menu: string;
+		campaigns: string;
+		signIn: string;
+		signOut: string;
+		start: string;
+		signedInAs: string;
+	}
 > = {
 	es: {
 		menu: 'Menú',
+		campaigns: 'Campañas',
 		signIn: 'Iniciar sesión',
 		signOut: 'Cerrar sesión',
 		start: 'Inicia una campaña',
@@ -25,6 +34,7 @@ export const HEADER_WORDS: Record<
 	},
 	en: {
 		menu: 'Menu',
+		campaigns: 'Campaigns',
 		signIn: 'Sign in',
 		signOut: 'Sign out',
 		start: 'Start a campaign',
@@ -32,6 +42,7 @@ export const HEADER_WORDS: Record<
 	},
 	fr: {
 		menu: 'Menu',
+		campaigns: 'Campagnes',
 		signIn: 'Se connecter',
 		signOut: 'Se déconnecter',
 		start: 'Lancez une campagne',
@@ -39,6 +50,7 @@ export const HEADER_WORDS: Record<
 	},
 	pt: {
 		menu: 'Menu',
+		campaigns: 'Campanhas',
 		signIn: 'Entrar',
 		signOut: 'Sair',
 		start: 'Comece uma campanha',
@@ -79,12 +91,40 @@ export function startLinks(page: Page): Locator {
 	return page.getByRole('banner').locator(`a[href="${BUILDER_PATH}"]`);
 }
 
-/** The "Start a campaign" button in the header bar itself. */
-export function startInBar(page: Page): Locator {
-	return page.locator(`header a[href="${BUILDER_PATH}"]:not(#mnav *)`);
+/**
+ * Opens one of the header's categories on a desktop, by its name: its panel drops down under
+ * the bar. Retried for a moment: a button pressed before the page's script runs does nothing.
+ */
+export async function openCategory(page: Page, name: string | RegExp): Promise<void> {
+	const button = page
+		.getByRole('banner')
+		.getByRole('button', { name, exact: typeof name === 'string' });
+	await expect(async () => {
+		if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click();
+		await expect(button).toHaveAttribute('aria-expanded', 'true', { timeout: 1500 });
+	}).toPass({ timeout: 30_000 });
 }
 
-/** The "Start a campaign" button inside the header's menu. */
+/**
+ * Opens one of the menu's accordions on a phone, by its name, unless it is open already. The
+ * menu itself must be open.
+ */
+export async function openAccordion(page: Page, name: string | RegExp): Promise<void> {
+	const accordion = menu(page)
+		.locator('details')
+		.filter({ has: page.locator('summary').filter({ hasText: name }) });
+	if ((await accordion.getAttribute('open')) === null) {
+		await accordion.locator('summary').click();
+	}
+	await expect(accordion).toHaveAttribute('open', '');
+}
+
+/** The "Start a campaign" link in the Campaigns panel, on a desktop. */
+export function startInPanel(page: Page): Locator {
+	return page.locator(`#mm-campaigns a[href="${BUILDER_PATH}"]`);
+}
+
+/** The "Start a campaign" link inside the header's menu, on a phone. */
 export function startInMenu(page: Page): Locator {
 	return menu(page).locator(`a[href="${BUILDER_PATH}"]`);
 }

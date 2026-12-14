@@ -53,11 +53,12 @@ for (const lang of OTHER_LANGS) {
 			await expect(heading).toBeVisible();
 			await expect(heading).toHaveText(/\S/);
 			await expect(page).toHaveTitle(/\S · Tejido$/);
-			// The header's links on a desktop, the tab bar on a phone: named in this language.
+			// The header's categories on a desktop, the tab bar on a phone: named in this language.
 			await expect(
 				page
 					.getByRole('navigation', { name: whole(say(FRAME.mainNavigation)) })
-					.getByRole('link', { name: whole(say(FRAME.explore)) })
+					// On a desktop the link waits in the Campaigns panel, closed.
+					.getByRole('link', { name: whole(say(FRAME.explore)), includeHidden: true })
 			).toHaveAttribute('href', '/explore');
 			await expect(page.getByRole('contentinfo')).toContainText(within(say(FRAME.footerLine)));
 			await expect(page.getByRole('contentinfo')).toContainText(within(say(FRAME.nonpartisan)));
