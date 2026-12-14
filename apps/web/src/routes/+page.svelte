@@ -4,6 +4,7 @@
 	Hero photo: the Venezuelan coast from the air, from tejido.org's photo set (Unsplash).
 -->
 <script lang="ts">
+	import PageMeta from '#lib/campaign-site/PageMeta.svelte';
 	import CampaignCard from '#lib/campaign-site/CampaignCard.svelte';
 	import ThreeSteps from '#lib/campaign-site/ThreeSteps.svelte';
 	import Icon from '#lib/campaign-site/Icon.svelte';
@@ -17,10 +18,7 @@
 	const newest = $derived(data.campaigns.slice(0, 3));
 </script>
 
-<svelte:head>
-	<title>tejido · {t(lang, 'tagline')}</title>
-	<meta name="description" content={t(lang, 'x_home_lead')} />
-</svelte:head>
+<PageMeta title="tejido · {t(lang, 'tagline')}" description={t(lang, 'x_home_lead')} />
 
 <div class="hero x-hero x-hero-photo">
 	<img

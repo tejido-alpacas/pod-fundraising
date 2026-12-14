@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageMeta from '#lib/campaign-site/PageMeta.svelte';
 	import DemoNotice from '#lib/campaign-site/DemoNotice.svelte';
 	import { Banner, Button, EmptyState, Icon, MilestoneRow, STATES, StatusBadge } from '@tejido/ui';
 	import CampaignNav from '#lib/campaign-site/CampaignNav.svelte';
@@ -116,7 +117,7 @@
 	}
 </script>
 
-<svelte:head><title>{data.campaign.title} · Tejido</title></svelte:head>
+<PageMeta title="{data.campaign.title} · Tejido" description={data.campaign.summary} />
 
 <div class="tj-page overview">
 	{#if data.campaign.demo}

@@ -45,6 +45,12 @@
 	]);
 	const fullWidth = $derived(FIRST_SITE_PAGES.has(page.route.id ?? ''));
 
+	/** This page's own address, without its query, for link previews and search engines. */
+	const canonical = $derived(page.url.origin + page.url.pathname);
+	const OG_LOCALE = { es: 'es_419', en: 'en_CA', fr: 'fr_CA', pt: 'pt_BR' } as const;
+	/** The preview picture: tejido.org's, saying tejido.net (1200 by 627). */
+	const previewImage = $derived(`${page.url.origin}/assets/tejido-net-preview.jpg`);
+
 	/** tejido.org's legal line has only Spanish and English: French and Portuguese show the English. */
 	const legalLang = $derived(lang === 'es' ? 'es' : 'en');
 	const TABS: { href: string; key: StringKey; icon: 'home' | 'search' | 'heart' | 'info' }[] = [
@@ -92,6 +98,22 @@
 	<link rel="manifest" href="/site.webmanifest" />
 	<link rel="apple-touch-icon" href="/assets/tejido-app-icon-180.png" />
 	<meta name="theme-color" content="#0B1633" />
+	<!-- Link previews: the tags every page shares. Each page adds its own title and description
+	     (PageMeta). As on tejido.org (handoff v7), with tejido.net's own address and picture. -->
+	<link rel="canonical" href={canonical} />
+	<meta property="og:site_name" content="Tejido" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content={canonical} />
+	<meta property="og:locale" content={OG_LOCALE[lang]} />
+	<meta property="og:image" content={previewImage} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="627" />
+	<meta
+		property="og:image:alt"
+		content="Tejido: connecting diasporas, strengthening our social fabric. tejido.net"
+	/>
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content={previewImage} />
 	<!-- The fonts are Tejido's own copies (tejido.css), never a font service. -->
 	<link
 		rel="preload"
