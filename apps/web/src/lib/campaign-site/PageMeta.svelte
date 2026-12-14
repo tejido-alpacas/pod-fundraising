@@ -4,7 +4,18 @@
 	address, the preview picture and the site's name, are in the root layout.
 -->
 <script lang="ts">
-	let { title, description }: { title: string; description?: string } = $props();
+	let {
+		title,
+		description,
+		label
+	}: {
+		title: string;
+		description?: string;
+		/** Shown first in a shared link's title, such as "Demo campaign". The tab title keeps the page's own. */
+		label?: string;
+	} = $props();
+
+	const shared = $derived(label ? `${label} · ${title}` : title);
 
 	/** Previews show about two lines: a long description is cut at a word, with an ellipsis. */
 	const short = $derived.by(() => {
@@ -17,8 +28,8 @@
 
 <svelte:head>
 	<title>{title}</title>
-	<meta property="og:title" content={title} />
-	<meta name="twitter:title" content={title} />
+	<meta property="og:title" content={shared} />
+	<meta name="twitter:title" content={shared} />
 	{#if short}
 		<meta name="description" content={short} />
 		<meta property="og:description" content={short} />

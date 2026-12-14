@@ -33,6 +33,7 @@
 <PageMeta
 	title="{t(lang, 'give_title', { title: data.campaign.title })} · tejido"
 	description={t(lang, 'give_lead')}
+	label={data.campaign.demo ? t(lang, 'card_demo') : undefined}
 />
 
 <div class="wrap x-head">

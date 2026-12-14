@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PageMeta from '#lib/campaign-site/PageMeta.svelte';
+	import { t } from '#lib/campaign-site/i18n/index.ts';
 	import DemoNotice from '#lib/campaign-site/DemoNotice.svelte';
 	import { Banner, Button, EmptyState, Icon, MilestoneRow, STATES, StatusBadge } from '@tejido/ui';
 	import CampaignNav from '#lib/campaign-site/CampaignNav.svelte';
@@ -117,7 +118,11 @@
 	}
 </script>
 
-<PageMeta title="{data.campaign.title} · Tejido" description={data.campaign.summary} />
+<PageMeta
+	title="{data.campaign.title} · Tejido"
+	description={data.campaign.summary}
+	label={data.campaign.demo ? t(data.lang, 'card_demo') : undefined}
+/>
 
 <div class="tj-page overview">
 	{#if data.campaign.demo}
