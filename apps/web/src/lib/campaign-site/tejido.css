@@ -3040,3 +3040,19 @@ textarea {
 		gap: 6px;
 	}
 }
+
+/*
+	A lit navy, as on tejido.org (handoff v7, components/lit-navy): a faint light falls over the
+	whole page from the top right, with a little from the bottom left. Normal blending, so it
+	looks the same over the navy and over photos. No grain, noise or texture anywhere.
+*/
+body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 45;
+	pointer-events: none;
+	background:
+		radial-gradient(70% 55% at 92% -8%, rgba(90, 130, 235, 0.085), transparent 70%),
+		radial-gradient(55% 45% at -6% 108%, rgba(70, 110, 220, 0.06), transparent 70%);
+}
