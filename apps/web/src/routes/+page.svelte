@@ -1,7 +1,10 @@
 <!--
-	The home page, as in the tejido.org rebrand (mockups/png/Main.png): a photo hero, the newest
+	The home page, as in the tejido.org rebrand (mockups/png/Main.png): a film hero, the newest
 	campaigns from our database, and the three steps woven as on tejido.org.
-	Hero photo: the Venezuelan coast from the air, from tejido.org's photo set (Unsplash).
+	Hero film: a 34-second aerial loop of Venezuela cut from "Venezuela in 4K" by Adnan of 4k Films
+	by Adnan, used with his permission (the owner, 14 December 2026), as on tejido.org (handoff v7).
+	Phones get the 1280px file, wider screens the 1920px one. People who ask for reduced motion see
+	the still poster instead.
 -->
 <script lang="ts">
 	import PageMeta from '#lib/campaign-site/PageMeta.svelte';
@@ -16,6 +19,25 @@
 	const lang = $derived(data.lang);
 	/** The home page shows the three newest; Explore shows them all. */
 	const newest = $derived(data.campaigns.slice(0, 3));
+
+	const FILM_URL = 'https://www.youtube.com/watch?v=xEtc8o6RGjY';
+	let film: HTMLVideoElement | undefined = $state();
+	/**
+	 * The film starts here rather than with autoplay, so that people who ask for reduced motion
+	 * never download it: for them it stays hidden (CSS) and only the poster shows.
+	 */
+	$effect(() => {
+		if (!film) return;
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const apply = () => {
+			if (!film) return;
+			if (reduce.matches) film.pause();
+			else void film.play().catch(() => {});
+		};
+		apply();
+		reduce.addEventListener('change', apply);
+		return () => reduce.removeEventListener('change', apply);
+	});
 </script>
 
 <PageMeta title="tejido · {t(lang, 'tagline')}" description={t(lang, 'x_home_lead')} />
@@ -23,12 +45,30 @@
 <div class="hero x-hero x-hero-photo">
 	<img
 		class="x-hero-bg"
-		src="/tejido-org/media/coast-venezuela.jpg"
+		src="/media/hero-poster.jpg"
 		alt=""
-		width="1080"
-		height="1814"
+		width="1920"
+		height="912"
 		fetchpriority="high"
 	/>
+	<video
+		bind:this={film}
+		class="x-hero-bg x-hero-film"
+		poster="/media/hero-poster.jpg"
+		preload="none"
+		muted
+		loop
+		playsinline
+		aria-label={t(lang, 'hero_film_label')}
+	>
+		<source src="/media/hero-1280.mp4" type="video/mp4" media="(max-width: 760px)" />
+		<source src="/media/hero-1920.mp4" type="video/mp4" />
+	</video>
+	<a class="x-film-credit" href={FILM_URL} target="_blank" rel="noopener"
+		><span>{t(lang, 'hero_film_credit')}</span><svg viewBox="0 0 12 12" aria-hidden="true"
+			><path d="M4 2h6v6M10 2 3 9" /></svg
+		></a
+	>
 	<div class="wrap">
 		<p class="x-tagline">
 			La red que nos une.{#if lang !== 'es'}
@@ -122,6 +162,38 @@
 	}
 	.x-hero-photo .wrap {
 		width: 100%;
+	}
+	/* The film sits over its own poster; with reduced motion only the poster shows. */
+	.x-hero-film {
+		z-index: -2;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.x-hero-film {
+			display: none;
+		}
+	}
+	/* The credit, bottom right, as on tejido.org: small and quiet, marigold on hover. */
+	.x-film-credit {
+		position: absolute;
+		right: 20px;
+		bottom: 16px;
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		font-size: 12px;
+		color: rgba(255, 255, 255, 0.55);
+		text-decoration: none;
+	}
+	.x-film-credit:hover,
+	.x-film-credit:focus-visible {
+		color: #f2c27a;
+	}
+	.x-film-credit svg {
+		width: 9px;
+		height: 9px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.4;
 	}
 	@media (max-width: 720px) {
 		.x-hero-photo {
