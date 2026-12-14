@@ -471,6 +471,18 @@ const NEW_STRINGS = {
 	nav_g_org: ['tejido.org', 'tejido.org', 'tejido.org', 'tejido.org'],
 	nav_g_safe: ['Garantías', 'Safeguards', 'Garanties', 'Garantias'],
 	nav_three_steps: ['Los tres pasos', 'The three steps', 'Les trois étapes', 'Os três passos'],
+	hero_film_label: [
+		'Venezuela desde el aire: pueblos costeros, islas, playas y una cascada, filmados en 4K por Adnan, de 4k Films by Adnan',
+		'Venezuela from the air: coastal villages, islands, beaches and a waterfall, filmed in 4K by Adnan of 4k Films by Adnan',
+		'Le Venezuela vu du ciel : villages côtiers, îles, plages et une cascade, filmés en 4K par Adnan, de 4k Films by Adnan',
+		'A Venezuela vista do alto: vilas costeiras, ilhas, praias e uma cachoeira, filmadas em 4K por Adnan, da 4k Films by Adnan'
+	],
+	hero_film_credit: [
+		'Película: 4k Films by Adnan',
+		'Film: 4k Films by Adnan',
+		'Film : 4k Films by Adnan',
+		'Filme: 4k Films by Adnan'
+	],
 	nav_money: ['Dinero', 'Money', 'Argent', 'Dinheiro'],
 	nav_trust: [
 		'Confianza y seguridad',
