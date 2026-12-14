@@ -112,14 +112,17 @@ test('the header, the tab bar and the footer name the pages in each language', a
 			'#main'
 		);
 		const footer = page.getByRole('contentinfo');
-		await expect(
-			footer.getByRole('navigation', { name: whole(say(FRAME.footerMore)) }).getByRole('link')
-		).toHaveText([
-			whole(say(FRAME.explore)),
-			whole(say(FRAME.openNeeds)),
-			whole(say(FRAME.howItWorks)),
-			whole('tejido.org')
-		]);
+		// The footer's columns, as on tejido.org: this site's pages, tejido.org, and Contact.
+		const more = footer.getByRole('navigation', { name: whole(say(FRAME.footerMore)) });
+		for (const [name, path] of [
+			[whole(say(FRAME.explore)), '/explore'],
+			[whole(say(FRAME.openNeeds)), '/needs'],
+			[whole(say(FRAME.howItWorks)), '/about'],
+			[whole('tejido.org'), 'https://tejido.org'],
+			[whole('hello@tejido.org'), 'mailto:hello@tejido.org']
+		] as const) {
+			await expect(more.getByRole('link', { name })).toHaveAttribute('href', path);
+		}
 		await expect(footer).toContainText(within(say(FRAME.footerLine)));
 		await expect(footer).toContainText(within(say(FRAME.nonpartisan)));
 		await expectNothingUnfinished(page);

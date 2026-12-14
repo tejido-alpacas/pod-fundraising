@@ -104,6 +104,40 @@ export const NAV_CATEGORIES: NavCategory[] = [
 	}
 ];
 
+/** The footer's four columns, as on tejido.org: the same pages as the header, and Contact. */
+export const FOOTER_COLUMNS: { label: StringKey; links: NavLink[] }[] = [
+	{
+		label: 'nav_cat_campaigns',
+		links: [
+			{ key: 'x_nav_explore', href: '/explore' },
+			{ key: 'nav_needs', href: '/needs' }
+		]
+	},
+	{
+		label: 'x_about_nav',
+		links: [
+			{ key: 'x_about_nav', href: '/about' },
+			{ key: 'nav_money', href: `${ORG_URL}/money`, external: true },
+			{ key: 'nav_trust', href: `${ORG_URL}/trust`, external: true }
+		]
+	},
+	{
+		label: 'nav_cat_tejido',
+		links: [
+			{ key: 'nav_why', href: `${ORG_URL}/#story`, external: true },
+			{ key: 'nav_roadmap', href: `${ORG_URL}/roadmap`, external: true },
+			{ key: 'nav_partner', href: `${ORG_URL}/partners`, external: true },
+			{ key: 'nav_g_org', href: ORG_URL, external: true }
+		]
+	}
+];
+/** The Contact column's links after the email and the place. */
+export const FOOTER_CONTACT: NavLink[] = [
+	{ key: 'nav_terms', href: `${ORG_URL}/terms`, external: true },
+	{ key: 'nav_privacy', href: `${ORG_URL}/privacy`, external: true }
+];
+export const CONTACT_EMAIL = 'hello@tejido.org';
+
 /** The category holding the page at `path`, or null. tejido.org's pages hold none here. */
 export function categoryOf(path: string): NavCategory['id'] | null {
 	if (path === '/about') return 'how';

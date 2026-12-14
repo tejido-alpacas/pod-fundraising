@@ -12,7 +12,13 @@
 	import Icon from '#lib/campaign-site/Icon.svelte';
 	import MenuNav from '#lib/campaign-site/MenuNav.svelte';
 	import TopNav from '#lib/campaign-site/TopNav.svelte';
-	import { categoryOf, ORG_URL } from '#lib/campaign-site/nav.ts';
+	import {
+		categoryOf,
+		CONTACT_EMAIL,
+		FOOTER_COLUMNS,
+		FOOTER_CONTACT,
+		ORG_URL
+	} from '#lib/campaign-site/nav.ts';
 	import { LANG_NAMES, LANGS, t, type StringKey } from '#lib/campaign-site/i18n/index.ts';
 	import type { LayoutProps } from './$types';
 
@@ -39,11 +45,8 @@
 	]);
 	const fullWidth = $derived(FIRST_SITE_PAGES.has(page.route.id ?? ''));
 
-	const NAV: { href: string; key: StringKey }[] = [
-		{ href: '/explore', key: 'x_nav_explore' },
-		{ href: '/needs', key: 'nav_needs' },
-		{ href: '/about', key: 'x_about_nav' }
-	];
+	/** tejido.org's legal line has only Spanish and English: French and Portuguese show the English. */
+	const legalLang = $derived(lang === 'es' ? 'es' : 'en');
 	const TABS: { href: string; key: StringKey; icon: 'home' | 'search' | 'heart' | 'info' }[] = [
 		{ href: '/', key: 'x_tab_home', icon: 'home' },
 		{ href: '/explore', key: 'x_nav_explore', icon: 'search' },
@@ -214,9 +217,24 @@
 			<p>{t(lang, 'foot_tag')}</p>
 			<p>{t(lang, 'x_foot_line')}</p>
 		</div>
-		<nav class="fa-links" aria-label={t(lang, 'x_foot_more')}>
-			{#each NAV as item (item.href)}<a href={item.href}>{t(lang, item.key)}</a>{/each}
-			<a href={ORG_URL}>tejido.org</a>
+		<!-- tejido.org's four columns: the header's pages, and Contact. -->
+		<nav class="fa-cols" aria-label={t(lang, 'x_foot_more')}>
+			{#each FOOTER_COLUMNS as column (column.label)}
+				<div>
+					<h2>{t(lang, column.label)}</h2>
+					{#each column.links as link (link.href)}
+						<a href={link.href}>{t(lang, link.key)}</a>
+					{/each}
+				</div>
+			{/each}
+			<div>
+				<h2>{t(lang, 'foot_contact')}</h2>
+				<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>
+				<span class="fa-addr">{t(lang, 'foot_place')}</span>
+				{#each FOOTER_CONTACT as link (link.href)}
+					<a href={link.href}>{t(lang, link.key)}</a>
+				{/each}
+			</div>
 		</nav>
 		<div class="fa-base">
 			<p>{t(lang, 'foot_nonpartisan')}</p>
@@ -263,11 +281,10 @@
 			<figcaption>{t(lang, 'foot_verse_source')}</figcaption>
 		</figure>
 		<p class="foot-legal">
-			{t(lang, 'foot_payments')} <a href="https://qatom.ai">Qatom</a>. © 2026 Tejido. {t(
-				lang,
-				'foot_rights'
-			)}
+			<span lang={legalLang}>{t(lang, 'foot_legal')}</span>
+			<a href="{ORG_URL}/terms">{t(lang, 'nav_terms')}</a> · <a href="https://qatom.ai">Qatom</a>
 		</p>
+		<p class="foot-copy">© 2026 Tejido. {t(lang, 'foot_rights')}</p>
 	</div>
 </footer>
 
